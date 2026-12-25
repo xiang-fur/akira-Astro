@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  image,
+  ogType = 'website',
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : undefined;
+---
+
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>
+<meta name="color-scheme" content="light dark" />
+<title>{pageTitle}</title>
+<meta name="title" content={pageTitle} />
+<meta name="description" content={description} />
+<meta name="generator" content={Astro.generator} />
+
+{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={SITE_TITLE}
+  href={new URL('rss.xml', Astro.site ?? 'https://example.com')}
+/>
+
+<!-- Prevent dark/light mode FOUC -->
+<script is:inline>
+  (function () {
+    try {
+      var saved = localStorage.getItem('akira_theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('theme-dark');
+      } else if (saved === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+{canonicalURL && <meta property="og:url" content={canonicalURL} />}
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+{image && Astro.site && (
+  <meta property="og:image" content={new URL(image, Astro.site)} />
+)}
+
+<!-- Twitter -->
+<meta property="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+{canonicalURL && <meta property="twitter:url" content={canonicalURL} />}
+<meta property="twitter:title" content={pageTitle} />
+<meta property="twitter:description" content={description} />
+{image && Astro.site && (
+  <meta property="twitter:image" content={new URL(image, Astro.site)} />
+)}

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatMonthDay,
+  getAllTags,
+  getPostSlug,
+  getPublishedPosts,
+  groupPostsByYear,
+} from '../utils/posts';
+
+const posts = await getPublishedPosts();
+const grouped = groupPostsByYear(posts);
+const tags = getAllTags(posts);
+---
+
+<BaseLayout title="歸檔" description="按年份整理的全部文章列表。">
+  <header class="blog-header">
+    <div class="inner">
+      <div class="blog-box">
+        <h1 class="blog-name">歸檔</h1>
+        <p class="blog-description">共收錄 {posts.length} 篇文章。</p>
+      </div>
+      {
+        tags.length > 0 && (
+          <ul class="tag-list" aria-label="所有標籤" style="margin-block-start: 1.25rem;">
+            {tags.map(({ tag, count }) => (
+              <li>
+                <a class="tag-pill" href={`/tags/${encodeURIComponent(tag)}/`}>
+                  #{tag}
+                  <span class="tag-count">{count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </header>
+
+  <main id="main-content" class="content" role="main">
+    <div class="inner">
+      {
+        grouped.length > 0 ? (
+          grouped.map(({ year, posts: yearPosts }) => (
+            <section class="archive-year-group" aria-labelledby={`year-${year}`}>
+              <h2 id={`year-${year}`} class="archive-year">
+                {year}
+              </h2>
+              <ol class="archive-list">
+                {yearPosts.map((post) => (
+                  <li class="archive-item">
+                    <time
+                      class="post-date"
+                      datetime={post.data.pubDate.toISOString()}
+                    >
+                      {formatMonthDay(post.data.pubDate)}
+                    </time>
+                    <a href={`/blog/${getPostSlug(post)}/`}>{post.data.title}</a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        ) : (
+          <p class="empty-state">尚未發布任何文章。</p>
+        )
+      }
+    </div>
+  </main>
+</BaseLayout>

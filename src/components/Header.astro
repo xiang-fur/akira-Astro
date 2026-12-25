@@ -1,0 +1,91 @@
+---
+import HeaderLink from './HeaderLink.astro';
+import Icon from './Icon.astro';
+import { SITE } from '../consts';
+---
+
+<div class="nav-header">
+  <nav class="nav-wrapper" aria-label="主導航">
+    <a class="nav-brand" href="/">{SITE.title}</a>
+
+    <ul class="nav-list">
+      {
+        SITE.nav.map((item) => (
+          <li>
+            <HeaderLink href={item.href} matchPrefix={item.matchPrefix}>
+              {item.label}
+            </HeaderLink>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="nav-side">
+      {
+        SITE.socials.map((social) => (
+          <li>
+            <a
+              class="nav-action"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={social.label}
+              aria-label={social.label}
+            >
+              <Icon name={social.icon} />
+              <span class="nav-action-label">{social.label}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          class="nav-action"
+          href="/rss.xml"
+          title="RSS"
+          aria-label="RSS 訂閱"
+        >
+          <Icon name="rss" />
+          <span class="nav-action-label">RSS</span>
+        </a>
+      </li>
+      <li>
+        <button
+          type="button"
+          class="nav-action js-search-open"
+          title="搜尋文章 (Ctrl+K)"
+          aria-label="搜尋文章"
+        >
+          <Icon name="search" />
+          <span class="nav-action-label">搜尋</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="nav-wrapper-control">
+    <div class="control-inner">
+      <button
+        type="button"
+        class="nav-control-btn js-menu-toggle"
+        aria-label="開啟選單"
+      >
+        <Icon name="menu" />
+        <span>選單</span>
+      </button>
+      <a class="nav-control-brand" href="/">{SITE.title}</a>
+      <button
+        type="button"
+        class="nav-control-btn js-search-open"
+        aria-label="搜尋文章"
+      >
+        <Icon name="search" />
+      </button>
+    </div>
+  </div>
+</div>
+<button
+  type="button"
+  class="nav-close js-menu-close"
+  aria-label="關閉選單"
+></button>

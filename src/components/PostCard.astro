@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import FormattedDate from './FormattedDate.astro';
+import Icon from './Icon.astro';
+import { getExcerpt, getPostSlug, type BlogPost } from '../utils/posts';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const slug = getPostSlug(post);
+const excerpt = getExcerpt(post);
+---
+
+<article class="post-item">
+  <div class="post-box">
+    {
+      post.data.heroImage && (
+        <a class="post-cover-thumb" href={`/blog/${slug}/`}>
+          <Image
+            src={post.data.heroImage}
+            alt={post.data.title}
+            width={760}
+            height={380}
+          />
+        </a>
+      )
+    }
+
+    {
+      post.data.featured && (
+        <span class="post-feature">
+          <Icon name="star" />
+          精選
+        </span>
+      )
+    }
+
+    <h2 class="post-item-title">
+      <a href={`/blog/${slug}/`}>{post.data.title}</a>
+    </h2>
+
+    <div class="post-item-meta">
+      <FormattedDate date={post.data.pubDate} />
+      {
+        post.data.tags.map((tag) => (
+          <a class="post-meta-tag" href={`/tags/${encodeURIComponent(tag)}/`}>
+            #{tag}
+          </a>
+        ))
+      }
+    </div>
+
+    {excerpt && <p class="post-excerpt">{excerpt}</p>}
+  </div>
+</article>

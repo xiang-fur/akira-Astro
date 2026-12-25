@@ -1,0 +1,274 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../consts';
+import {
+  formatDate,
+  getExcerpt,
+  getPostSlug,
+  type BlogPost,
+} from '../utils/posts';
+
+interface Props {
+  title: string;
+  description?: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  heroImage?: BlogPost['data']['heroImage'];
+  tags?: string[];
+  readingMinutes?: number;
+  newerPost?: BlogPost | null;
+  olderPost?: BlogPost | null;
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+  tags = [],
+  readingMinutes = 1,
+  newerPost = null,
+  olderPost = null,
+} = Astro.props;
+
+const disqusShortname = SITE.comments.disqusShortname;
+const gitalkConfig = SITE.comments.gitalk;
+const hasComments = Boolean(disqusShortname || gitalkConfig);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={heroImage?.src}
+  ogType="article"
+>
+  <div class="progress-container" aria-hidden="true">
+    <span class="progress-bar"></span>
+  </div>
+
+  <header class="post-header">
+    <div class="inner">
+      <div class="post-info">
+        <span class="post-type">文章</span>
+        {tags[0] && <span>· {tags[0]}</span>}
+      </div>
+
+      <h1 class="post-title">{title}</h1>
+
+      <div class="post-meta">
+        <span class="post-meta-author">{SITE.author}</span>
+        <span>&bull;</span>
+        <FormattedDate date={pubDate} />
+        {
+          updatedDate && (
+            <span>
+              （更新於 <FormattedDate date={updatedDate} />）
+            </span>
+          )
+        }
+        <span>&bull;</span>
+        <span>約 {readingMinutes} 分鐘閱讀</span>
+      </div>
+
+      {
+        heroImage && (
+          <div class="post-cover">
+            <Image src={heroImage} alt={title} width={1020} height={510} />
+          </div>
+        )
+      }
+    </div>
+  </header>
+
+  <main id="main-content" class="content" role="main">
+    <article class="inner">
+      <section class="post-content" id="akira-post-content">
+        <slot />
+      </section>
+
+      <section class="post-footer">
+        {
+          SITE.enableShare && (
+            <div class="post-share">
+              <span class="post-info-label">分享</span>
+              <button
+                type="button"
+                class="post-share-btn"
+                id="akira-share-btn"
+                data-title={title}
+              >
+                <Icon name="share" />
+                <span>分享 / 複製連結</span>
+              </button>
+              <span class="post-share-feedback" id="akira-share-feedback" aria-live="polite"></span>
+            </div>
+          )
+        }
+
+        {
+          tags.length > 0 && (
+            <aside class="post-tags" aria-label="文章標籤">
+              <span class="post-info-label">標籤</span>
+              {tags.map((tag) => (
+                <a class="tag-pill" href={`/tags/${encodeURIComponent(tag)}/`}>
+                  #{tag}
+                </a>
+              ))}
+            </aside>
+          )
+        }
+      </section>
+
+      {
+        hasComments && (
+          <section
+            class="post-comments"
+            id="post-comments-external"
+            data-disqus={disqusShortname}
+            data-gitalk={gitalkConfig ? JSON.stringify(gitalkConfig) : ''}
+          >
+            <button type="button" id="show-comments" class="post-comments-activate">
+              顯示評論
+            </button>
+            <div id="disqus_thread"></div>
+            <div id="gitalk-container"></div>
+          </section>
+        )
+      }
+
+      {
+        (newerPost || olderPost) && (
+          <aside class="post-nav" aria-label="文章導航">
+            {newerPost ? (
+              <a
+                class="post-nav-card"
+                href={`/blog/${getPostSlug(newerPost)}/`}
+              >
+                <span class="post-nav-dir">
+                  <Icon name="arrow-left" />
+                  <span>下一篇</span>
+                </span>
+                <h2 class="post-nav-title">{newerPost.data.title}</h2>
+                <p class="post-nav-excerpt">{getExcerpt(newerPost, 48)}</p>
+                <p class="post-nav-meta">{formatDate(newerPost.data.pubDate)}</p>
+              </a>
+            ) : (
+              <div />
+            )}
+
+            {olderPost && (
+              <a
+                class="post-nav-card is-prev"
+                href={`/blog/${getPostSlug(olderPost)}/`}
+              >
+                <span class="post-nav-dir">
+                  <span>上一篇</span>
+                  <Icon name="arrow-right" />
+                </span>
+                <h2 class="post-nav-title">{olderPost.data.title}</h2>
+                <p class="post-nav-excerpt">{getExcerpt(olderPost, 48)}</p>
+                <p class="post-nav-meta">{formatDate(olderPost.data.pubDate)}</p>
+              </a>
+            )}
+          </aside>
+        )
+      }
+    </article>
+  </main>
+
+  <script is:inline>
+    (function () {
+      /* Reading progress bar (GPU-composited scaleX) */
+      var content = document.getElementById('akira-post-content');
+      var bar = document.querySelector('.progress-bar');
+      var container = document.querySelector('.progress-container');
+      if (content && bar && container) {
+        var ticking = false;
+        var update = function () {
+          var rect = content.getBoundingClientRect();
+          var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          var postBottom = rect.top + scrollTop + content.offsetHeight;
+          var vh = window.innerHeight;
+          var denom = postBottom - vh + vh / 3;
+          var pct = denom > 0
+            ? 100 - (((postBottom - (scrollTop + vh) + vh / 3) / denom) * 100)
+            : 100;
+          var clamped = Math.max(0, Math.min(pct, 100));
+          bar.style.transform = 'scaleX(' + (clamped / 100) + ')';
+          container.classList.toggle('complete', pct > 100);
+        };
+        var onScroll = function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function () {
+              update();
+              ticking = false;
+            });
+          }
+        };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+      }
+
+      /* Native Web Share with clipboard fallback */
+      var shareBtn = document.getElementById('akira-share-btn');
+      var feedback = document.getElementById('akira-share-feedback');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          var title = shareBtn.getAttribute('data-title') || document.title;
+          var url = window.location.href;
+          if (typeof navigator.share === 'function') {
+            navigator.share({ title: title, url: url }).catch(function () {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              if (feedback) {
+                feedback.textContent = '已複製連結';
+                setTimeout(function () { feedback.textContent = ''; }, 2200);
+              }
+            }).catch(function () {});
+          }
+        });
+      }
+
+      /* Optional lazy-loaded comments (Disqus / Gitalk) */
+      var ext = document.getElementById('post-comments-external');
+      var showBtn = document.getElementById('show-comments');
+      if (ext && showBtn) {
+        var disqus = ext.getAttribute('data-disqus') || '';
+        var gitalkRaw = ext.getAttribute('data-gitalk') || '';
+        showBtn.addEventListener('click', function () {
+          ext.classList.add('activated');
+          if (disqus) {
+            var s = document.createElement('script');
+            s.src = 'https://' + encodeURIComponent(disqus) + '.disqus.com/embed.js';
+            s.async = true;
+            s.setAttribute('data-timestamp', String(Date.now()));
+            document.head.appendChild(s);
+          } else if (gitalkRaw) {
+            try {
+              var cfg = JSON.parse(gitalkRaw);
+              var css = document.createElement('link');
+              css.rel = 'stylesheet';
+              css.href = 'https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.css';
+              document.head.appendChild(css);
+              var js = document.createElement('script');
+              js.src = 'https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js';
+              js.onload = function () {
+                if (typeof window.Gitalk === 'function') {
+                  var gt = new window.Gitalk(Object.assign({}, cfg, { id: location.pathname }));
+                  gt.render('gitalk-container');
+                }
+              };
+              document.head.appendChild(js);
+            } catch (e) {}
+          }
+        }, { once: true });
+      }
+    })();
+  </script>
+</BaseLayout>

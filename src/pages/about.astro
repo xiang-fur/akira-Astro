@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout title="關於" description={`關於 ${SITE.title}。`}>
+  <header class="blog-header">
+    <div class="inner">
+      <div class="blog-box">
+        <h1 class="blog-name">關於</h1>
+        <p class="blog-description">{SITE.description}</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="content" role="main">
+    <article class="inner">
+      <div class="post-content">
+        <p>
+          歡迎來到 <strong>{SITE.title}</strong>。這是一個基於 <strong>Akira-Astro</strong> 主題構建的純靜態博客，靈感與視覺規範來自
+          <a href="https://github.com/zoomyale/akira" target="_blank" rel="noopener noreferrer">Yale Ling 的 Akira</a>
+          以及
+          <a href="https://github.com/zutrinken/attila" target="_blank" rel="noopener noreferrer">Peter Amende 的 Attila</a>。
+        </p>
+
+        <h2>特色與體驗</h2>
+        <ul>
+          <li>專注中文閱讀的排版、著重號與行高設計</li>
+          <li>淺色 / 深色 / 跟隨系統 三態外觀切換（無閃爍載入）</li>
+          <li>原生對話框站內搜尋（支援快捷鍵 <code>Ctrl/Cmd + K</code>）</li>
+          <li>文章頂部閱讀進度條與中英混排閱讀時間估算</li>
+          <li>支援 Markdown、MDX、RSS 訂閱與自動 Sitemap</li>
+        </ul>
+
+        <p>
+          你可以隨時修改 <code>src/pages/about.astro</code> 與 <code>src/consts.ts</code>，將這裡替換為你的個人介紹、導航項目、社交連結或評論系統設定。
+        </p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
