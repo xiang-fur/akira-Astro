@@ -2,27 +2,27 @@
 import Icon from './Icon.astro';
 ---
 
-<dialog class="search-dialog" id="akira-search-dialog" aria-label="搜尋文章">
-  <div class="search-dialog-header">
+<dialog class="akira-search-dialog" id="akira-search-dialog" aria-label="搜尋所有博文">
+  <div class="akira-search-header">
     <Icon name="search" />
     <input
       type="search"
       id="akira-search-input"
-      class="search-dialog-input"
-      placeholder="輸入關鍵字搜尋標題、標籤或摘要…"
+      class="akira-search-input"
+      placeholder="搜尋標題、標籤或摘要…"
       autocomplete="off"
       aria-label="搜尋關鍵字"
     />
     <button
       type="button"
-      class="search-dialog-close"
+      class="akira-search-close"
       id="akira-search-close"
       aria-label="關閉搜尋"
     >
       Esc
     </button>
   </div>
-  <ul class="search-dialog-results" id="akira-search-results" role="list">
-    <li class="search-empty">輸入關鍵字即可即時檢索站內文章</li>
+  <ul class="akira-search-results" id="akira-search-results" role="list">
+    <li class="akira-search-empty">輸入關鍵字搜尋標題、標籤或摘要</li>
   </ul>
 </dialog>

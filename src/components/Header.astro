@@ -1,91 +1,106 @@
 ---
-import HeaderLink from './HeaderLink.astro';
 import Icon from './Icon.astro';
 import { SITE } from '../consts';
+
+const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
+const normalizedPath = pathname.replace(/^\/|\/$/g, '');
+
+function isItemActive(href: string, matchPrefix = false): boolean {
+  const normalizedTarget = href.replace(/^\/|\/$/g, '');
+  if (href === '/') return normalizedPath === '';
+  return (
+    normalizedPath === normalizedTarget ||
+    (matchPrefix && normalizedPath.startsWith(`${normalizedTarget}/`))
+  );
+}
 ---
 
 <div class="nav-header">
   <nav class="nav-wrapper" aria-label="主導航">
-    <a class="nav-brand" href="/">{SITE.title}</a>
+    {
+      SITE.logo && (
+        <span class="logo">
+          <a href="/" title="主頁">
+            <img src={SITE.logo} alt={SITE.title} />
+          </a>
+        </span>
+      )
+    }
 
-    <ul class="nav-list">
+    <ul>
       {
-        SITE.nav.map((item) => (
-          <li>
-            <HeaderLink href={item.href} matchPrefix={item.matchPrefix}>
-              {item.label}
-            </HeaderLink>
-          </li>
-        ))
+        SITE.nav.map((item) => {
+          const active = isItemActive(item.href, item.matchPrefix);
+          return (
+            <li class={`nav-${item.slug}${active ? ' active' : ''}`}>
+              <a href={item.href} aria-current={active ? 'page' : undefined}>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
 
     <ul class="nav-side">
       {
         SITE.socials.map((social) => (
-          <li>
+          <li class={`nav-${social.slug}`}>
             <a
-              class="nav-action"
+              title={social.label}
+              aria-label={social.label}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              title={social.label}
-              aria-label={social.label}
             >
-              <Icon name={social.icon} />
-              <span class="nav-action-label">{social.label}</span>
+              <Icon name={social.slug} />
+              <span>{social.label}</span>
             </a>
           </li>
         ))
       }
-      <li>
+      <li class="nav-rss">
         <a
-          class="nav-action"
-          href="/rss.xml"
           title="RSS"
-          aria-label="RSS 訂閱"
+          aria-label="RSS"
+          href="/rss.xml"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <Icon name="rss" />
-          <span class="nav-action-label">RSS</span>
+          <span>RSS</span>
         </a>
       </li>
-      <li>
-        <button
-          type="button"
-          class="nav-action js-search-open"
-          title="搜尋文章 (Ctrl+K)"
-          aria-label="搜尋文章"
+      <li class="nav-search">
+        <a
+          title="搜尋 (Ctrl+K)"
+          aria-label="搜尋"
+          role="button"
+          tabindex="0"
+          class="js-search-open"
         >
           <Icon name="search" />
-          <span class="nav-action-label">搜尋</span>
-        </button>
+          <span>搜尋</span>
+        </a>
       </li>
     </ul>
   </nav>
 
   <div class="nav-wrapper-control">
-    <div class="control-inner">
-      <button
-        type="button"
-        class="nav-control-btn js-menu-toggle"
-        aria-label="開啟選單"
-      >
-        <Icon name="menu" />
-        <span>選單</span>
-      </button>
-      <a class="nav-control-brand" href="/">{SITE.title}</a>
-      <button
-        type="button"
-        class="nav-control-btn js-search-open"
-        aria-label="搜尋文章"
+    <div class="inner">
+      <a class="nav-menu" role="button" tabindex="0">
+        <Icon name="menu" /> 選單
+      </a>
+      <a
+        class="nav-search js-search-open"
+        title="搜尋"
+        aria-label="搜尋"
+        role="button"
+        tabindex="0"
       >
         <Icon name="search" />
-      </button>
+      </a>
     </div>
   </div>
 </div>
-<button
-  type="button"
-  class="nav-close js-menu-close"
-  aria-label="關閉選單"
-></button>
+<div class="nav-close" role="button" aria-label="關閉"></div>

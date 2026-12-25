@@ -28,24 +28,22 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<BaseLayout title={`標籤：${tag}`} description={`包含「${tag}」標籤的全部文章。`}>
+<BaseLayout title={tag} description={`主題「${tag}」下的全部博文`} bodyClass="tag-template">
   <header class="blog-header">
     <div class="inner">
-      <div class="blog-box">
-        <h1 class="blog-name">#{tag}</h1>
-        <p class="blog-description">共 {posts.length} 篇相關文章。</p>
+      <div class="archive archive-tag box archive-box">
+        <span class="archive-info">
+          <span class="archive-type">主題</span>
+          <span class="archive-count">{posts.length} 篇博文</span>
+        </span>
+        <h2 class="archive-title">{tag}</h2>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="content" role="main">
-    <div class="inner">
-      <div class="post-list">
-        {posts.map((post) => <PostCard post={post} />)}
-      </div>
-      <div style="margin-block-start: 2rem;">
-        <a class="tag-pill" href="/tags/">← 查看全部標籤</a>
-      </div>
-    </div>
-  </main>
+  <div id="index" class="container">
+    <main class="content" role="main">
+      {posts.map((post) => <PostCard post={post} />)}
+    </main>
+  </div>
 </BaseLayout>

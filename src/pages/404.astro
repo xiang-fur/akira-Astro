@@ -2,22 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="頁面不存在" description="找不到你要訪問的頁面。">
-  <header class="blog-header">
+<BaseLayout title="404" description="沒找到該頁面">
+  <header class="post-header">
     <div class="inner">
-      <div class="blog-box">
-        <h1 class="blog-name">404</h1>
-        <p class="blog-description">找不到這個頁面，可能已被移動或刪除。</p>
-      </div>
+      <h1 class="post-title">404 😔</h1>
     </div>
   </header>
 
-  <main id="main-content" class="content" role="main">
-    <div class="inner">
-      <p>
-        <a class="tag-pill" href="/">← 返回首頁</a>
-        <a class="tag-pill" href="/blog/" style="margin-inline-start: 0.5rem;">瀏覽全部文章</a>
-      </p>
-    </div>
-  </main>
+  <div class="container">
+    <main class="content" role="main">
+      <article>
+        <div class="inner">
+          <section class="post-content">
+            <p>沒找到該頁面，去翻翻 <a href="/">首頁</a></p>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
 </BaseLayout>

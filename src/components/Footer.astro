@@ -4,30 +4,26 @@ import { SITE } from '../consts';
 const year = new Date().getUTCFullYear();
 ---
 
-<footer class="nav-footer">
-  <div class="nav-wrapper">
-    <span>{SITE.title} &copy; {year} {SITE.author}</span>
-
-    <button
-      type="button"
-      class="js-theme"
-      data-system="跟隨系統"
-      data-dark="深色模式"
-      data-light="淺色模式"
-      aria-label="切換外觀模式"
-    >
-      <span class="theme-dot" aria-hidden="true"></span>
-      <span class="theme-text">跟隨系統</span>
-    </button>
-
-    <span>
-      Powered by
-      <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
-      &bull;
-      Theme
-      <a href="https://github.com/xiang-fur/akira-Astro" target="_blank" rel="noopener noreferrer">Akira-Astro</a>
-      (based on
-      <a href="https://github.com/zoomyale/akira" target="_blank" rel="noopener noreferrer">Akira</a>)
+<div class="nav-footer">
+  <nav class="nav-wrapper" aria-label="頁腳">
+    <span class="nav-copy">{SITE.title} &copy; {year}</span>
+    <span class="nav-center">
+      <span class="nav-mode">
+        <a
+          class="js-theme"
+          href="#"
+          data-system="跟隨系統"
+          data-dark="深色"
+          data-light="淺色"
+        >
+          <span class="theme-icon"></span><span class="theme-text">跟隨系統</span>
+        </a>
+      </span>
     </span>
-  </div>
-</footer>
+    <span class="nav-credits">
+      基於 <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>{' '}
+      &bull;{' '}
+      主題 <a href="https://github.com/xiang-fur/akira-Astro" target="_blank" rel="noopener noreferrer">Akira-Astro</a>
+    </span>
+  </nav>
+</div>

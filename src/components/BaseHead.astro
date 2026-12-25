@@ -1,6 +1,6 @@
 ---
-import '../styles/global.css';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import '../styles/astro-compat.css';
+import { SITE } from '../consts';
 
 interface Props {
   title?: string;
@@ -11,25 +11,26 @@ interface Props {
 
 const {
   title,
-  description = SITE_DESCRIPTION,
+  description = SITE.description,
   image,
   ogType = 'website',
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
+const pageTitle = title ? `${title} - ${SITE.title}` : SITE.title;
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
   : undefined;
 ---
 
 <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+<title>{pageTitle}</title>
+<meta name="HandheldFriendly" content="True" />
 <meta
   name="viewport"
-  content="width=device-width, initial-scale=1, viewport-fit=cover"
+  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
 />
 <meta name="color-scheme" content="light dark" />
-<title>{pageTitle}</title>
-<meta name="title" content={pageTitle} />
 <meta name="description" content={description} />
 <meta name="generator" content={Astro.generator} />
 
@@ -39,25 +40,61 @@ const canonicalURL = Astro.site
 <link
   rel="alternate"
   type="application/rss+xml"
-  title={SITE_TITLE}
+  title={SITE.title}
   href={new URL('rss.xml', Astro.site ?? 'https://example.com')}
 />
 
-<!-- Prevent dark/light mode FOUC -->
-<script is:inline>
-  (function () {
-    try {
-      var saved = localStorage.getItem('akira_theme');
-      if (saved === 'dark') {
+<!-- Original Akira Stylesheets -->
+<link rel="stylesheet" type="text/css" href="/assets/css/style.css" />
+<link rel="stylesheet" media="all" href="/assets/css/han.min.css" />
+
+<!-- Accent Color Customization (mirrors Akira Ghost theme settings) -->
+<style is:inline set:html={`
+  :root {
+    --ghost-accent-color: ${SITE.accentColor};
+  }
+  .theme-dark:root {
+    --ghost-accent-color: ${SITE.darkAccentColor};
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not(.theme-light):root {
+      --ghost-accent-color: ${SITE.darkAccentColor};
+    }
+  }
+`} />
+
+<!-- Prevent dark/light mode FOUC (ported from default.hbs) -->
+{SITE.colorScheme === 'Dark' ? (
+  <>
+    <script is:inline>
+      document.documentElement.classList.add('theme-dark');
+      try { localStorage.setItem('akira_theme', 'dark'); } catch (e) {}
+    </script>
+    <style is:inline>.js-theme { display: none !important; }</style>
+  </>
+) : SITE.colorScheme === 'Light' ? (
+  <>
+    <script is:inline>
+      document.documentElement.classList.add('theme-light');
+      try { localStorage.setItem('akira_theme', 'light'); } catch (e) {}
+    </script>
+    <style is:inline>.js-theme { display: none !important; }</style>
+  </>
+) : (
+  <script is:inline>
+    (function () {
+      var localTheme = null;
+      try { localTheme = localStorage.getItem('akira_theme'); } catch (e) {}
+      if (localTheme === 'dark') {
         document.documentElement.classList.add('theme-dark');
-      } else if (saved === 'light') {
+      } else if (localTheme === 'light') {
         document.documentElement.classList.add('theme-light');
       }
-    } catch (e) {}
-  })();
-</script>
+    })();
+  </script>
+)}
 
-<!-- Open Graph -->
+<!-- Open Graph / Twitter -->
 <meta property="og:type" content={ogType} />
 {canonicalURL && <meta property="og:url" content={canonicalURL} />}
 <meta property="og:title" content={pageTitle} />
@@ -65,8 +102,6 @@ const canonicalURL = Astro.site
 {image && Astro.site && (
   <meta property="og:image" content={new URL(image, Astro.site)} />
 )}
-
-<!-- Twitter -->
 <meta property="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 {canonicalURL && <meta property="twitter:url" content={canonicalURL} />}
 <meta property="twitter:title" content={pageTitle} />

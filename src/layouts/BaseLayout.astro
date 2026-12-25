@@ -3,20 +3,27 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
-import { SITE_LANG } from '../consts';
+import { SITE } from '../consts';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   ogType?: 'website' | 'article';
+  bodyClass?: string;
 }
 
-const { title, description, image, ogType } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  ogType,
+  bodyClass = '',
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang={SITE_LANG}>
+<html lang={SITE.lang}>
   <head>
     <BaseHead
       title={title}
@@ -25,178 +32,17 @@ const { title, description, image, ogType } = Astro.props;
       ogType={ogType}
     />
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">跳至正文</a>
+  <body class={bodyClass}>
     <div class="viewport">
       <Header />
-      <div class="page-wrapper">
+      <section class="page-wrapper han-init-context">
         <slot />
         <Footer />
-      </div>
+      </section>
     </div>
+
     <SearchModal />
 
-    <script is:inline>
-      (function () {
-        var html = document.documentElement;
-
-        /* 1. Off-canvas mobile menu */
-        var closeMenu = function () {
-          html.classList.remove('menu-active');
-        };
-        document.querySelectorAll('.js-menu-toggle').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            html.classList.toggle('menu-active');
-          });
-        });
-        document.querySelectorAll('.js-menu-close').forEach(function (btn) {
-          btn.addEventListener('click', closeMenu);
-        });
-        window.addEventListener('resize', function () {
-          if (window.innerWidth > 704) closeMenu();
-        }, { passive: true });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && html.classList.contains('menu-active')) {
-            closeMenu();
-          }
-        });
-
-        /* 2. Akira 3-state theme switcher (System -> Dark -> Light) */
-        var themeBtn = document.querySelector('.js-theme');
-        var themeText = themeBtn ? themeBtn.querySelector('.theme-text') : null;
-        var setThemeUI = function (mode) {
-          if (!themeBtn || !themeText) return;
-          html.classList.remove('theme-dark', 'theme-light');
-          if (mode === 'dark') {
-            html.classList.add('theme-dark');
-            themeText.textContent = themeBtn.getAttribute('data-dark') || 'Dark';
-          } else if (mode === 'light') {
-            html.classList.add('theme-light');
-            themeText.textContent = themeBtn.getAttribute('data-light') || 'Light';
-          } else {
-            themeText.textContent = themeBtn.getAttribute('data-system') || 'System';
-          }
-        };
-
-        var savedTheme = null;
-        try { savedTheme = localStorage.getItem('akira_theme'); } catch (e) {}
-        setThemeUI(savedTheme);
-
-        if (themeBtn) {
-          themeBtn.addEventListener('click', function () {
-            var next = 'dark';
-            if (html.classList.contains('theme-dark')) {
-              next = 'light';
-            } else if (html.classList.contains('theme-light')) {
-              next = 'system';
-            }
-            try {
-              if (next === 'system') {
-                localStorage.removeItem('akira_theme');
-              } else {
-                localStorage.setItem('akira_theme', next);
-              }
-            } catch (e) {}
-            setThemeUI(next);
-          });
-        }
-
-        /* 3. Interactive client-side search modal (<dialog>) */
-        var dialog = document.getElementById('akira-search-dialog');
-        var input = document.getElementById('akira-search-input');
-        var resultsEl = document.getElementById('akira-search-results');
-        var closeBtn = document.getElementById('akira-search-close');
-        var searchIndex = null;
-
-        var escapeHtml = function (str) {
-          return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-        };
-
-        var loadIndex = function () {
-          if (searchIndex) return Promise.resolve(searchIndex);
-          return fetch('/search.json')
-            .then(function (r) { return r.json(); })
-            .then(function (data) {
-              searchIndex = Array.isArray(data) ? data : [];
-              return searchIndex;
-            })
-            .catch(function () { return []; });
-        };
-
-        var renderResults = function (query) {
-          if (!resultsEl) return;
-          var q = query.trim().toLowerCase();
-          if (!q) {
-            resultsEl.innerHTML = '<li class="search-empty">輸入關鍵字即可即時檢索站內文章</li>';
-            return;
-          }
-          var hits = (searchIndex || []).filter(function (item) {
-            var hay = (
-              item.title + ' ' +
-              (item.description || '') + ' ' +
-              (item.tags || []).join(' ')
-            ).toLowerCase();
-            return hay.indexOf(q) !== -1;
-          });
-          if (hits.length === 0) {
-            resultsEl.innerHTML = '<li class="search-empty">找不到符合「' + escapeHtml(query) + '」的文章</li>';
-            return;
-          }
-          resultsEl.innerHTML = hits.map(function (item) {
-            var tagsText = (item.tags || []).map(function (t) { return '#' + t; }).join(' ');
-            return (
-              '<li class="search-result-item">' +
-                '<a href="' + escapeHtml(item.url) + '">' +
-                  '<div class="search-result-title">' + escapeHtml(item.title) + '</div>' +
-                  '<div class="search-result-meta">' + escapeHtml(item.date) + (tagsText ? ' · ' + escapeHtml(tagsText) : '') + '</div>' +
-                  (item.description ? '<div class="search-result-excerpt">' + escapeHtml(item.description) + '</div>' : '') +
-                '</a>' +
-              '</li>'
-            );
-          }).join('');
-        };
-
-        var openSearch = function () {
-          if (!dialog || typeof dialog.showModal !== 'function') return;
-          closeMenu();
-          dialog.showModal();
-          if (input) input.focus();
-          loadIndex().then(function () {
-            if (input) renderResults(input.value);
-          });
-        };
-
-        document.querySelectorAll('.js-search-open').forEach(function (btn) {
-          btn.addEventListener('click', openSearch);
-        });
-        if (closeBtn && dialog) {
-          closeBtn.addEventListener('click', function () { dialog.close(); });
-        }
-        if (dialog) {
-          dialog.addEventListener('click', function (e) {
-            if (e.target === dialog) dialog.close();
-          });
-        }
-        if (input) {
-          input.addEventListener('input', function () {
-            loadIndex().then(function () { renderResults(input.value); });
-          });
-        }
-        document.addEventListener('keydown', function (e) {
-          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            if (dialog && dialog.open) {
-              dialog.close();
-            } else {
-              openSearch();
-            }
-          }
-        });
-      })();
-    </script>
+    <script defer id="akira-script" src="/assets/js/script.js"></script>
   </body>
 </html>

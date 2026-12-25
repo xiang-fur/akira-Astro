@@ -3,38 +3,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts';
 ---
 
-<BaseLayout title="關於" description={`關於 ${SITE.title}。`}>
-  <header class="blog-header">
+<BaseLayout title="關於" description={`關於 ${SITE.title}`} bodyClass="page-template">
+  <header class="post-header">
     <div class="inner">
-      <div class="blog-box">
-        <h1 class="blog-name">關於</h1>
-        <p class="blog-description">{SITE.description}</p>
-      </div>
+      <h1 class="post-title">關於</h1>
     </div>
   </header>
 
-  <main id="main-content" class="content" role="main">
-    <article class="inner">
-      <div class="post-content">
-        <p>
-          歡迎來到 <strong>{SITE.title}</strong>。這是一個基於 <strong>Akira-Astro</strong> 主題構建的純靜態博客，靈感與視覺規範來自
-          <a href="https://github.com/zoomyale/akira" target="_blank" rel="noopener noreferrer">Yale Ling 的 Akira</a>
-          以及
-          <a href="https://github.com/zutrinken/attila" target="_blank" rel="noopener noreferrer">Peter Amende 的 Attila</a>。
-        </p>
+  <main class="content" role="main">
+    <article class="post">
+      <div class="inner">
+        <section class="post-content">
+          <p>
+            歡迎來到 <strong>{SITE.title}</strong>。本站採用
+            <a href="https://github.com/xiang-fur/akira-Astro" target="_blank" rel="noopener noreferrer">Akira-Astro</a>
+            純靜態主題，移植自
+            <a href="https://github.com/zoomyale/akira" target="_blank" rel="noopener noreferrer">Yale Ling 的 Ghost 中文主題 Akira</a>（基於
+            <a href="https://github.com/zutrinken/attila" target="_blank" rel="noopener noreferrer">Peter Amende 的 Attila</a>）。
+          </p>
 
-        <h2>特色與體驗</h2>
-        <ul>
-          <li>專注中文閱讀的排版、著重號與行高設計</li>
-          <li>淺色 / 深色 / 跟隨系統 三態外觀切換（無閃爍載入）</li>
-          <li>原生對話框站內搜尋（支援快捷鍵 <code>Ctrl/Cmd + K</code>）</li>
-          <li>文章頂部閱讀進度條與中英混排閱讀時間估算</li>
-          <li>支援 Markdown、MDX、RSS 訂閱與自動 Sitemap</li>
-        </ul>
+          <h2>主題特性</h2>
+          <ul>
+            <li>完整保留 Akira 原版視覺結構、Han.css 漢字標準格式與中文閱讀排版</li>
+            <li>支援「跟隨系統 / 深色 / 淺色」三態外觀切換與原版日／月動態圖示</li>
+            <li>行動端頂部下拉抽屜選單與即時站內搜尋視窗（支援 <code>Ctrl/Cmd + K</code>）</li>
+            <li>文章閱讀進度條、代碼行號高亮、原生分享與可選 Disqus / Gitalk 評論</li>
+            <li>純靜態輸出，完整相容 Markdown、MDX、RSS 與自動 Sitemap</li>
+          </ul>
 
-        <p>
-          你可以隨時修改 <code>src/pages/about.astro</code> 與 <code>src/consts.ts</code>，將這裡替換為你的個人介紹、導航項目、社交連結或評論系統設定。
-        </p>
+          <p>
+            你可以編輯 <code>src/pages/about.astro</code> 與 <code>src/consts.ts</code> 自由定製個人介紹、強調色、導航與社交圖示。
+          </p>
+        </section>
       </div>
     </article>
   </main>

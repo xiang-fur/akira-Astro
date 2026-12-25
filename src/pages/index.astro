@@ -1,35 +1,60 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
 import { SITE } from '../consts';
 import { getPublishedPosts } from '../utils/posts';
 
-const posts = await getPublishedPosts();
+const allPosts = await getPublishedPosts();
+const totalPages = Math.max(1, Math.ceil(allPosts.length / SITE.postsPerPage));
+const posts = allPosts.slice(0, SITE.postsPerPage);
 ---
 
-<BaseLayout>
-  <header class="blog-header">
+<BaseLayout bodyClass="home-template">
+  <header class={`blog-header${SITE.coverImage ? ' has-cover' : ''}`}>
     <div class="inner">
-      <div class="blog-box">
+      <div class="box blog-box">
         <h1 class="blog-name">{SITE.title}</h1>
-        <p class="blog-description">{SITE.description}</p>
+        {
+          SITE.description && (
+            <span class="blog-description">{SITE.description}</span>
+          )
+        }
       </div>
-    </div>
-  </header>
-
-  <main id="main-content" class="content" role="main">
-    <div class="inner">
       {
-        posts.length > 0 ? (
-          <div class="post-list">
-            {posts.map((post) => (
-              <PostCard post={post} />
-            ))}
+        SITE.coverImage && (
+          <div class="blog-cover cover">
+            <img
+              src={SITE.coverImage}
+              alt={SITE.title}
+              fetchpriority="high"
+            />
           </div>
-        ) : (
-          <p class="empty-state">尚未發布任何文章。</p>
         )
       }
     </div>
-  </main>
+  </header>
+
+  <div id="index" class="container">
+    <main class="content" role="main">
+      {
+        posts.length > 0 ? (
+          <>
+            {posts.map((post) => (
+              <PostCard post={post} />
+            ))}
+            <Pagination
+              currentPage={1}
+              lastPage={totalPages}
+              nextUrl={totalPages > 1 ? '/page/2/' : undefined}
+            />
+          </>
+        ) : (
+          <div class="inner">
+            <p class="post-excerpt">沒有博文了。</p>
+          </div>
+        )
+      }
+    </main>
+  </div>
 </BaseLayout>

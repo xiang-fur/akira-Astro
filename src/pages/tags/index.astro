@@ -6,34 +6,36 @@ const posts = await getPublishedPosts();
 const tags = getAllTags(posts);
 ---
 
-<BaseLayout title="標籤" description="按標籤瀏覽全部文章。">
+<BaseLayout title="標籤" description="按主題瀏覽全部文章">
   <header class="blog-header">
     <div class="inner">
-      <div class="blog-box">
-        <h1 class="blog-name">標籤</h1>
-        <p class="blog-description">共 {tags.length} 個標籤。</p>
+      <div class="archive box archive-box">
+        <span class="archive-info">
+          <span class="archive-type">主題</span>
+          <span class="archive-count">{tags.length} 個標籤</span>
+        </span>
+        <h2 class="archive-title">全部標籤</h2>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="content" role="main">
-    <div class="inner">
-      {
-        tags.length > 0 ? (
-          <ul class="tag-list" aria-label="全部標籤">
-            {tags.map(({ tag, count }) => (
-              <li>
-                <a class="tag-pill" href={`/tags/${encodeURIComponent(tag)}/`}>
-                  #{tag}
-                  <span class="tag-count">{count}</span>
+  <div class="container">
+    <main class="content" role="main">
+      <div class="inner" style="padding-top: calc(4rem + 2vw);">
+        {
+          tags.length > 0 ? (
+            <div class="akira-tags-cloud">
+              {tags.map(({ tag, count }) => (
+                <a class="akira-tag-chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+                  #{tag} <span>{count}</span>
                 </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="empty-state">尚未建立任何標籤。</p>
-        )
-      }
-    </div>
-  </main>
+              ))}
+            </div>
+          ) : (
+            <p class="post-excerpt">暫無標籤。</p>
+          )
+        }
+      </div>
+    </main>
+  </div>
 </BaseLayout>

@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  prevUrl?: string;
+  nextUrl?: string;
+}
+
+const { currentPage, lastPage, prevUrl, nextUrl } = Astro.props;
+---
+
+<nav class="pagination" aria-label="分頁導航">
+  <div class="inner">
+    <div class="box pagination-box">
+      {
+        prevUrl && (
+          <a title="更新的博文" class="pagination-next" href={prevUrl}>
+            <Icon name="arrow-left" />{' '}
+            <span class="pagination-label">更新的博文</span>
+          </a>
+        )
+      }
+      <span class="pagination-info">
+        第 {currentPage} 頁，共 {lastPage} 頁
+      </span>
+      {
+        nextUrl && (
+          <a title="更早的博文" class="pagination-prev" href={nextUrl}>
+            <span class="pagination-label">更早的博文</span>{' '}
+            <Icon name="arrow-right" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</nav>
