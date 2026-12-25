@@ -15,6 +15,18 @@
 
 ---
 
+## 適用版本
+
+| 依賴 / 環境 | 支援版本 | 說明 |
+| --- | --- | --- |
+| **Astro** | `>= 5.0.0`（已於 `7.5.3` 實測） | 採用 Content Layer API（`src/content.config.ts`、`astro/loaders`、`astro/zod`），**不支援 Astro 4.x 及更早版本** |
+| **Node.js** | `>= 20.19.0`（推薦 `22+`） | 需符合所用 Astro 主版本的最低執行環境要求 |
+| **@astrojs/mdx** | 與主版本 Astro 相容（如 `^8.x`） | 支援 `.mdx` 文章渲染 |
+| **@astrojs/rss** | `^4.x` | 生成 `/rss.xml` 訂閱源 |
+| **@astrojs/sitemap** | `^3.x` | 自動生成 `/sitemap-index.xml` |
+
+---
+
 ## 安裝主題
 
 本倉庫僅包含**獨立主題檔案**，可直接套用到任何標準 Astro（純靜態輸出）專案中：
@@ -138,6 +150,31 @@ featured: false # 選填：設為 true 時在列表左側顯示星標
 draft: false    # 選填：設為 true 時不參與構建
 ---
 ```
+
+---
+
+## 注意事項（什麼情況下主題可能失效）
+
+在以下情境中，本主題的樣式、建置或互動功能可能會失效或出現異常：
+
+1. **Astro 版本過低或殘留舊版 Content Collections 設定**
+   - 本主題依賴 Astro 5+ 的 Content Layer API（`src/content.config.ts`、`glob()` 與 `astro/zod`）。若專案為 Astro 4.x，或目錄中仍保留舊版 `src/content/config.ts`，編譯會失敗或無法讀取文章集合。
+2. **未維持純靜態輸出（`output: 'static'`）**
+   - 主題內的文章頁、標籤頁、分頁、`/rss.xml` 與 `/search.json` 均預設為靜態預渲染。若切換為 `output: 'server'`（SSR）而未在對應頁面補上 `export const prerender = true`，路由或站內搜尋索引可能無法生成。
+3. **在 `astro.config.mjs` 設定了非根路徑 `base` 或遺漏 `site`**
+   - 主題的樣式、字體與連結預設以根路徑 `/` 載入（如 `/assets/css/style.css`、`/search.json`、`/blog/...`）。若將站點掛載在子路徑（例如 `base: '/blog'`），靜態資源與站內導航會出現 404。
+   - 若未設定 `site`，`@astrojs/sitemap` 將略過 Sitemap 生成，RSS 與 Canonical URL 亦會退回預設佔位網域。
+4. **遺漏 `public/assets/` 或改動靜態資源目錄層級**
+   - `style.css` 與 `han.min.css` 內部以相對路徑引用 `../font/icon.*` 與 `./font/han.*`；若缺少 `public/assets/` 或改變子目錄結構，會導致樣式遺失、圖示變成方塊或選單／搜尋／主題切換失效。
+5. **文章目錄或 Frontmatter 不符合 Schema 校驗**
+   - 文章須置於 `src/content/blog/` 且包含合法的 `title` 與 `pubDate`。缺少必填欄位、日期格式無法解析，或 `heroImage` 指向不存在的本地圖片檔案時，建置會直接中止。
+6. **移除或修改 Shiki 雙主題設定**
+   - 深色模式的代碼高亮依賴 `markdown.shikiConfig.themes: { light, dark }` 輸出的 `--shiki-dark` 變數；若停用高亮、改為單一主題，或將 `wrap` 設為 `true`，深色代碼配色或左側 `.lines` 行號可能無法正確對齊。
+7. **同時引入會改寫根字號（`html { font-size }`）的全域 CSS 框架**
+   - 原版 Akira 樣式基於 `html { font-size: 62.5%; }`（`1rem = 10px`）換算。若專案額外載入 Tailwind CSS（含 Preflight）或其他覆寫 `html` 字號的全域樣式，整站字體大小與留白比例會嚴重走樣。
+8. **嚴格 CSP 限制內聯腳本，或瀏覽器停用 JavaScript**
+   - 若伺服器設定禁止 `unsafe-inline` 的嚴格 CSP，`<head>` 中的防閃爍腳本與強調色樣式可能被阻擋。
+   - 瀏覽器停用 JavaScript 時，文章正文與基本連結仍可正常閱讀，但行動端下拉選單、三態外觀切換、閱讀進度條、代碼行號、站內搜尋與懶載入評論將無法互動。
 
 ---
 
