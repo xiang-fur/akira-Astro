@@ -9,10 +9,11 @@ export interface SocialItem {
   label: string;
   href: string;
   /**
-   * 支援原版 Akira 所有圖示 slug：
-   * github | twitter | weibo | wechat | telegram | instagram | douban | xiaohongshu |
-   * linkedin | facebook | reddit | gitlab | stackoverflow | dribbble | behance |
-   * slack | steam | tumblr | podcast
+   * 支援的社交圖示 slug：
+   * github | x (相容 twitter) | telegram | instagram | threads | mastodon |
+   * bluesky | tiktok | youtube | globe | mail | douban | xiaohongshu (xhs / rednote) |
+   * linkedin | facebook | weibo | wechat | reddit | gitlab | stackoverflow |
+   * dribbble | behance | slack | steam | tumblr | podcast
    */
   slug: string;
 }

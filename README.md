@@ -120,9 +120,9 @@ export const SITE = {
 
 ### 社交圖示 `slug`
 
-在 `socials` 中使用以下 `slug`（對應原版 Akira 圖示集）：
+在 `socials` 中使用以下 `slug`：
 
-`github`、`twitter`、`facebook`、`linkedin`、`stackoverflow`、`instagram`、`tumblr`、`dribbble`、`behance`、`slack`、`steam`、`reddit`、`gitlab`、`telegram`、`podcast`、`wechat`、`weibo`、`douban`、`xiaohongshu`（或 `xhs` / `rednote`）。
+`github`、`x`（相容 `twitter`）、`telegram`、`instagram`、`threads`、`mastodon`、`bluesky`、`tiktok`、`youtube`、`globe`、`mail`、`facebook`、`linkedin`、`stackoverflow`、`tumblr`、`dribbble`、`behance`、`slack`、`steam`、`reddit`、`gitlab`、`podcast`、`wechat`、`weibo`、`douban`、`xiaohongshu`（或 `xhs` / `rednote`）。
 
 ### 評論
 
