@@ -11,6 +11,15 @@
   overflow-wrap: anywhere;
 }
 
+/* Prevent link underline from peeking out beside inline <code> boxes */
+.post-content a:not([class]):has(> code) {
+  box-shadow: none;
+}
+
+.post-content a:not([class]) > code {
+  border-bottom-color: var(--ghost-accent-color);
+}
+
 /* Safe-area support for notched mobile screens (viewport-fit=cover) */
 .nav-footer {
   padding-bottom: max(4rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
