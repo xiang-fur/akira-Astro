@@ -1,40 +1,30 @@
 # Akira-Astro
 
-一個從 Ghost 中文主題 **[Akira](https://github.com/zoomyale/akira)**（基於 [Attila](https://github.com/zutrinken/attila)）移植而來的 **Astro** 獨立靜態主題，完整保留原版樣式、漢字標準格式（Han.css）、圖示字體與互動細節。
+Ghost 中文主題 [Akira](https://github.com/zoomyale/akira)（基於 [Attila](https://github.com/zutrinken/attila)）的 Astro 純靜態移植版。
+
+保留原版樣式表、漢字標準格式（Han.css）、圖示字體與互動邏輯，主題檔案獨立放在 `src/themes/akira/` 與 `public/assets/` 下，盡量不覆蓋 Astro 原有檔案。
 
 ## 特性
 
-* 保留原版 [漢字標準格式](https://hanzi.pro/)（Han.css）與中文閱讀排版
-* 完整保留 Akira 原版視覺結構、淺色／深色配色、字體層級與圖示字體
-* 淺色 / 深色 / 跟隨系統 三態外觀切換（含原版日／月動態圖示與防閃爍載入）
-* 頂部下拉式行動端選單與互動式站內搜尋視窗（支援快捷鍵 `Ctrl/Cmd + K`）
-* 文章頁閱讀進度條、封面視差滾動、代碼行號高亮、原生分享按鈕
-* 可自訂頂欄社交帳號圖示（完整支援原版 Akira 所有社交圖示）
-* 支援 Disqus 與 [Gitalk](https://gitalk.github.io/) 懶載入評論區
-* 支援分頁、標籤、年份歸檔、精選文章標記（`featured: true`）與帶導航的 404 頁面
-* 主題核心檔案獨立隔離於 `src/themes/akira/` 與 `public/assets/`，盡量不覆蓋 Astro 預設檔案
-
----
+* 沿用原版 Akira 樣式、[Han.css](https://hanzi.pro/) 中文排版與圖示字體
+* 淺色 / 深色 / 跟隨系統 三態切換（帶原版日／月動態圖示）
+* 行動端頂部下拉選單、文章閱讀進度條、封面視差滾動
+* 站內搜尋視窗（`Ctrl/Cmd + K`，構建時生成 `/search.json`）
+* 代碼行號與 Shiki 淺／深雙主題高亮
+* 頂欄社交圖示、原生分享、可選 Disqus / Gitalk 評論
+* 分頁、標籤、歸檔、精選標記（`featured`）、RSS、Sitemap 與 404 頁
 
 ## 適用版本
 
-| 依賴 / 環境 | 支援版本 | 說明 |
-| --- | --- | --- |
-| **Astro** | `>= 5.0.0`（已於 `7.5.3` 實測） | 採用 Content Layer API（`src/content.config.ts`、`astro/loaders`、`astro/zod`），**不支援 Astro 4.x 及更早版本** |
-| **Node.js** | `>= 20.19.0`（推薦 `22+`） | 需符合所用 Astro 主版本的最低執行環境要求 |
-| **@astrojs/mdx** | 與主版本 Astro 相容（如 `^8.x`） | 支援 `.mdx` 文章渲染 |
-| **@astrojs/rss** | `^4.x` | 生成 `/rss.xml` 訂閱源 |
-| **@astrojs/sitemap** | `^3.x` | 自動生成 `/sitemap-index.xml` |
-
----
+* **Astro**：`>= 5.0.0`（實測 `7.5.3`）。使用了 Content Layer API（`src/content.config.ts`、`astro/loaders`、`astro/zod`），不支援 Astro 4.x 及更早版本。
+* **Node.js**：`>= 20.19.0`（建議 `22+`）
+* **整合套件**：`@astrojs/mdx`（需對應 Astro 主版本）、`@astrojs/rss`（`^4.x`）、`@astrojs/sitemap`（`^3.x`）
 
 ## 安裝主題
 
-本倉庫僅包含**獨立主題檔案**，可直接套用到任何標準 Astro（純靜態輸出）專案中：
+### 1. 安裝依賴
 
-### 1. 安裝所需整合
-
-在你的 Astro 專案根目錄執行：
+在現有 Astro 專案根目錄執行：
 
 ```bash
 npm install @astrojs/mdx @astrojs/rss @astrojs/sitemap
@@ -42,55 +32,46 @@ npm install @astrojs/mdx @astrojs/rss @astrojs/sitemap
 
 ### 2. 複製主題檔案
 
-下載或複製本倉庫中的 `public/` 與 `src/` 到你的 Astro 專案根目錄：
+將本倉庫的 `public/` 與 `src/` 複製到專案根目錄：
 
 ```text
 public/
-└── assets/                     # 原版 Akira CSS、Han.css、字體與互動腳本（不覆蓋任何 Astro 預設檔案）
+└── assets/               # 原版 Akira CSS、Han.css、字體與 script.js
 src/
-├── themes/akira/               # 主題核心隔離目錄（不覆蓋任何 Astro 預設檔案）
-│   ├── components/             # BaseHead、Header、Footer、PostCard、Pagination、SearchModal、Icon 等
-│   ├── layouts/                # BaseLayout、BlogPost
-│   ├── styles/                 # astro-compat.css（Shiki 雙主題與搜尋視窗適配）
-│   ├── utils/                  # posts.ts（排序、摘要、閱讀時長、分組）
-│   ├── config.ts               # 主題設定入口
-│   └── schema.ts               # blog 集合 Schema（可供現有 content.config.ts 引入）
-├── pages/                      # Astro 檔案路由入口（見下方覆蓋說明）
-└── content.config.ts           # Content Collections 入口（見下方覆蓋與合併說明）
+├── themes/akira/         # 主題元件、版面、相容樣式、工具、consts.ts、schema.ts
+├── pages/                # 路由入口
+└── content.config.ts     # 集合設定入口（可選，見下方）
 ```
 
-### 檔案覆蓋說明（與 Astro 預設檔案的關係）
+### 3. 檔案覆蓋說明
 
-本主題已將所有元件、版面、樣式、工具與設定隔離在 `src/themes/akira/` 與 `public/assets/` 下，**不會覆蓋** Astro 預設的 `package.json`、`astro.config.mjs`、`tsconfig.json`、`public/favicon.svg`、`src/consts.ts`、`src/components/*`、`src/layouts/*` 或 `src/styles/*`。
+主題不會動到 `package.json`、`astro.config.mjs`、`tsconfig.json`、`public/favicon.svg`、`src/consts.ts`、`src/components/*`、`src/layouts/*`、`src/styles/*`。
 
-僅因 Astro 的檔案路由與 Content Layer 規範，以下入口檔案可能與預設範本重疊：
+因 Astro 檔案路由與集合入口的限制，以下檔案會與預設範本重疊：
 
-| 檔案路徑 | 空白／Minimal 範本 | 官方 Blog 範本（`--template blog`） | 說明 |
+| 檔案 | 空白 / Minimal 範本 | Blog 範本（`--template blog`） | 備註 |
 | --- | --- | --- | --- |
-| `src/pages/index.astro` | **會覆蓋** | **會覆蓋** | 首頁路由入口，為啟用主題首頁所必需 |
-| `src/pages/about.astro` | 新增（不覆蓋） | **會覆蓋** | 關於頁路由入口 |
-| `src/pages/blog/index.astro` | 新增（不覆蓋） | **會覆蓋** | 文章列表頁路由入口 |
-| `src/pages/blog/[...slug].astro` | 新增（不覆蓋） | **會覆蓋** | 文章詳情頁動態路由入口 |
-| `src/content.config.ts` | 新增（不覆蓋） | **會覆蓋（可改為手動合併）** | 若你已有其他集合，可不覆蓋此檔，改為手動引入 `akiraBlogCollection`（見下方） |
-| `src/pages/rss.xml.ts` | 新增（不覆蓋） | **需留意路由衝突** | 官方 Blog 範本內建 `src/pages/rss.xml.js`，安裝後請刪除原本的 `rss.xml.js` 以免與 `rss.xml.ts` 衝突 |
-| `src/pages/archive.astro`、`404.astro`、`search.json.ts`、`page/[page].astro`、`tags/*` | 新增（不覆蓋） | 新增（不覆蓋） | 主題專屬頁面與端點 |
+| `src/pages/index.astro` | 覆蓋 | 覆蓋 | 首頁入口 |
+| `src/pages/about.astro` | 新增 | 覆蓋 | 關於頁 |
+| `src/pages/blog/index.astro` | 新增 | 覆蓋 | 文章列表頁 |
+| `src/pages/blog/[...slug].astro` | 新增 | 覆蓋 | 文章詳情頁 |
+| `src/content.config.ts` | 新增 | 覆蓋（可改手動合併） | 已有其他集合時可跳過複製，見下方寫法 |
+| `src/pages/rss.xml.ts` | 新增 | 與預設 `rss.xml.js` 衝突 | Blog 範本請刪掉原本的 `src/pages/rss.xml.js` |
 
-#### 若不想覆蓋現有的 `src/content.config.ts`
+其餘 `archive.astro`、`404.astro`、`search.json.ts`、`page/[page].astro`、`tags/*` 皆為新增檔案。
 
-略過複製本倉庫的 `src/content.config.ts`，直接在你原有的 `src/content.config.ts` 中引入 `akiraBlogCollection` 即可：
+如果專案原本就有 `src/content.config.ts`，不要覆蓋它，直接引入 `akiraBlogCollection` 即可：
 
 ```ts
 import { akiraBlogCollection } from './themes/akira/schema';
 
 export const collections = {
-  // ...保留你原有的其他集合
+  // 保留原本的其他集合
   blog: akiraBlogCollection,
 };
 ```
 
-### 3. 修改 `astro.config.mjs`
-
-確認你的 Astro 設定檔已啟用純靜態輸出、`mdx()`、`sitemap()` 與雙主題代碼高亮：
+### 4. 修改 `astro.config.mjs`
 
 ```js
 import { defineConfig } from 'astro/config';
@@ -113,110 +94,82 @@ export default defineConfig({
 });
 ```
 
----
+## 設定方式
 
-## 主題設定
+主題會優先讀取專案原本的 `src/consts.ts`（也支援 `.js` / `.mjs`），沒寫到的欄位才回退去讀 `src/themes/akira/consts.ts`，不需要刪改或搬動你原本的 `src/consts.ts`。
 
-所有主題選項集中在 `src/themes/akira/config.ts`：
+* 直接支援 Astro 預設的 `SITE_TITLE`、`SITE_DESCRIPTION`（以及可選的 `SITE_AUTHOR`、`SITE_AUTHOR_AVATAR`、`SITE_LOGO`、`SITE_COVER_IMAGE`、`SITE_LANG`）。
+* 需要覆寫主題選項時，在 `src/consts.ts` 裡加一個 `SITE` 物件即可：
 
-* **站點資訊**：`title`、`description`、`author`、`authorAvatar`、`logo`、`coverImage`、`lang`
-* **外觀與強調色**：
-  * `colorScheme`：`'System'`（預設，頁尾顯示三態切換按鈕）、`'Light'` 或 `'Dark'`
-  * `accentColor`：淺色模式強調色（預設 `#e05431`）
-  * `darkAccentColor`：深色模式強調色（預設 `#ff6633`）
-* **分頁與分享**：`postsPerPage`（預設 `8`）、`postShare`（`'Native'` / `'Default'` / `'Disabled'`）
-* **主導航**：在 `nav` 陣列中增減頁面連結
+```ts
+export const SITE_TITLE = '我的博客';
+export const SITE_DESCRIPTION = '一句話簡介';
 
-### 社交帳號圖示配置
+export const SITE = {
+  author: 'your-name',
+  colorScheme: 'System',     // 'System' | 'Light' | 'Dark'
+  accentColor: '#e05431',    // 淺色強調色（zoomyale.com 為 #15171A）
+  darkAccentColor: '#ff6633',
+  postsPerPage: 8,
+  postShare: 'Native',       // 'Native' | 'Default' | 'Disabled'
+  socials: [
+    { label: 'GitHub', href: 'https://github.com/your-name', slug: 'github' },
+  ],
+};
+```
 
-在 `src/themes/akira/config.ts` 的 `socials` 陣列中填寫 `label`、`href` 與 `slug`，完整支援原版 Akira 圖示集：
+### 社交圖示 `slug`
 
-| 社交帳號 | `slug` |
-| --- | --- |
-| GitHub | `github` |
-| Twitter / X | `twitter` |
-| Facebook | `facebook` |
-| LinkedIn | `linkedin` |
-| StackOverflow | `stackoverflow` |
-| Instagram | `instagram` |
-| Tumblr | `tumblr` |
-| Dribbble | `dribbble` |
-| Behance | `behance` |
-| Slack | `slack` |
-| Steam | `steam` |
-| Reddit | `reddit` |
-| GitLab | `gitlab` |
-| Telegram | `telegram` |
-| Podcast | `podcast` |
-| 微信 | `wechat` |
-| 新浪微博 | `weibo` |
-| 豆瓣 | `douban` |
-| 小紅書 | `xiaohongshu` / `xhs` / `rednote` |
+在 `socials` 中使用以下 `slug`（對應原版 Akira 圖示集）：
 
-### 評論配置
+`github`、`twitter`、`facebook`、`linkedin`、`stackoverflow`、`instagram`、`tumblr`、`dribbble`、`behance`、`slack`、`steam`、`reddit`、`gitlab`、`telegram`、`podcast`、`wechat`、`weibo`、`douban`、`xiaohongshu`（或 `xhs` / `rednote`）。
 
-在 `src/themes/akira/config.ts` 的 `comments` 中填入設定後，文章頁會自動顯示「展示評論」按鈕（點擊時才載入外部腳本）：
+### 評論
 
-* **Disqus**：填入 `disqusShortname`
-* **Gitalk**：填入 GitHub OAuth App 的 `clientID`、`clientSecret`、`repo`、`owner`、`admin` 與 `language`
+在 `SITE.comments`（或 `src/themes/akira/consts.ts`）填入設定後，文章頁會出現「展示評論」按鈕，點擊後才載入腳本：
 
-> 若同時設定了 Disqus 與 Gitalk，將優先使用 Disqus。
+* **Disqus**：填寫 `disqusShortname`
+* **Gitalk**：填寫 `gitalk: { clientID, clientSecret, repo, owner, admin, language }`
 
----
+兩者同時設定時優先使用 Disqus。
 
 ## 文章 Frontmatter
 
-將 `.md` 或 `.mdx` 文章放入你的專案 `src/content/blog/` 目錄：
+文章放在 `src/content/blog/`（支援 `.md` / `.mdx`）：
 
 ```markdown
 ---
 title: 文章標題
 pubDate: 2026-12-25
 updatedDate: 2026-12-26 # 選填
-description: 文章摘要（選填）
-# heroImage: ../../assets/cover.jpg # 選填：封面圖（自動啟用視差頂欄）
+description: 摘要（選填）
+# heroImage: ../../assets/cover.jpg # 選填，封面圖會自動啟用視差頂欄
 tags:
   - 隨筆
-  - 排版
-featured: false # 選填：設為 true 時在列表左側顯示星標
-draft: false    # 選填：設為 true 時不參與構建
+featured: false # 選填，列表左側顯示星標
+draft: false    # 選填，true 時不參與構建
 ---
 ```
 
----
+## 什麼情況下主題可能失效
 
-## 注意事項（什麼情況下主題可能失效）
-
-在以下情境中，本主題的樣式、建置或互動功能可能會失效或出現異常：
-
-1. **Astro 版本過低或殘留舊版 Content Collections 設定**
-   - 本主題依賴 Astro 5+ 的 Content Layer API（`src/content.config.ts`、`glob()` 與 `astro/zod`）。若專案為 Astro 4.x，或目錄中仍保留舊版 `src/content/config.ts`，編譯會失敗或無法讀取文章集合。
-2. **未維持純靜態輸出（`output: 'static'`）**
-   - 主題內的文章頁、標籤頁、分頁、`/rss.xml` 與 `/search.json` 均預設為靜態預渲染。若切換為 `output: 'server'`（SSR）而未在對應頁面補上 `export const prerender = true`，路由或站內搜尋索引可能無法生成。
-3. **在 `astro.config.mjs` 設定了非根路徑 `base` 或遺漏 `site`**
-   - 主題的樣式、字體與連結預設以根路徑 `/` 載入（如 `/assets/css/style.css`、`/search.json`、`/blog/...`）。若將站點掛載在子路徑（例如 `base: '/blog'`），靜態資源與站內導航會出現 404。
-   - 若未設定 `site`，`@astrojs/sitemap` 將略過 Sitemap 生成，RSS 與 Canonical URL 亦會退回預設佔位網域。
-4. **遺漏 `public/assets/` 或改動靜態資源目錄層級**
-   - `style.css` 與 `han.min.css` 內部以相對路徑引用 `../font/icon.*` 與 `./font/han.*`；若缺少 `public/assets/` 或改變子目錄結構，會導致樣式遺失、圖示變成方塊或選單／搜尋／主題切換失效。
-5. **文章目錄或 Frontmatter 不符合 Schema 校驗**
-   - 文章須置於 `src/content/blog/` 且包含合法的 `title` 與 `pubDate`。缺少必填欄位、日期格式無法解析，或 `heroImage` 指向不存在的本地圖片檔案時，建置會直接中止。
-6. **移除或修改 Shiki 雙主題設定**
-   - 深色模式的代碼高亮依賴 `markdown.shikiConfig.themes: { light, dark }` 輸出的 `--shiki-dark` 變數；若停用高亮、改為單一主題，或將 `wrap` 設為 `true`，深色代碼配色或左側 `.lines` 行號可能無法正確對齊。
-7. **同時引入會改寫根字號（`html { font-size }`）的全域 CSS 框架**
-   - 原版 Akira 樣式基於 `html { font-size: 62.5%; }`（`1rem = 10px`）換算。若專案額外載入 Tailwind CSS（含 Preflight）或其他覆寫 `html` 字號的全域樣式，整站字體大小與留白比例會嚴重走樣。
-8. **嚴格 CSP 限制內聯腳本，或瀏覽器停用 JavaScript**
-   - 若伺服器設定禁止 `unsafe-inline` 的嚴格 CSP，`<head>` 中的防閃爍腳本與強調色樣式可能被阻擋。
-   - 瀏覽器停用 JavaScript 時，文章正文與基本連結仍可正常閱讀，但行動端下拉選單、三態外觀切換、閱讀進度條、代碼行號、站內搜尋與懶載入評論將無法互動。
-
----
+* **Astro 版本低於 5.0 或殘留舊版 `src/content/config.ts`**：Content Layer API 不相容，建置會直接報錯。
+* **改用 SSR（`output: 'server'`）**：`/rss.xml`、`/search.json` 與各靜態路由預設走預渲染，沒加 `export const prerender = true` 會失效。
+* **設定了非根路徑 `base`（例如 `/blog`）**：資源與連結以 `/` 為前提（`/assets/css/style.css`、`/search.json` 等），掛在子目錄會 404。
+* **漏設 `site`**：Sitemap 不會生成，RSS 與 Canonical URL 會退回佔位網址。
+* **遺漏或改動 `public/assets/` 路徑**：CSS 內以相對路徑引用 `../font/icon.*` 與 `./font/han.*`，路徑不對會掉樣式、掉圖示或腳本失效。
+* **文章目錄或 Frontmatter 不合規**：文章不在 `src/content/blog/`、缺少 `title`/`pubDate`、日期無法解析，或 `heroImage` 找不到圖片時會建置失敗。
+* **停用 Shiki 雙主題或把 `wrap` 改為 `true`**：深色代碼高亮依賴 `--shiki-dark`，自動折行也會讓左側 `.lines` 行號錯位。
+* **同時引入改寫根字號的 CSS 框架**：原版 Akira 以 `html { font-size: 62.5%; }` 計算 `rem`，疊加 Tailwind Preflight 等全域 Reset 會導致全站字號與間距走樣。
+* **嚴格 CSP 或停用 JS**：禁止 inline script/style 會影響防閃爍與強調色；關掉 JS 後閱讀不受影響，但選單、主題切換、進度條、行號、搜尋與評論按鈕將無法互動。
 
 ## 致謝
 
-誠摯感謝原主題作者的傑出作品：
+感謝原主題作者：
 
-* **[Yale Ling](https://github.com/zoomyale)** — 原版 Ghost 中文主題 [Akira](https://github.com/zoomyale/akira) 作者
-* **[Peter Amende](https://github.com/zutrinken)** — 經典 Ghost 主題 [Attila](https://github.com/zutrinken/attila) 作者
+* [Yale Ling](https://github.com/zoomyale) — Ghost 主題 [Akira](https://github.com/zoomyale/akira)
+* [Peter Amende](https://github.com/zutrinken) — Ghost 主題 [Attila](https://github.com/zutrinken/attila)
 
 ## License
 
-本專案採用 [MIT License with No-Claude Clause](./LICENSE)。
+[MIT License with No-Claude Clause](./LICENSE)

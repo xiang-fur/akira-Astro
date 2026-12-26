@@ -1,0 +1,154 @@
+export interface NavItem {
+  label: string;
+  href: string;
+  slug: string;
+  matchPrefix?: boolean;
+}
+
+export interface SocialItem {
+  label: string;
+  href: string;
+  /**
+   * 支援原版 Akira 所有圖示 slug：
+   * github | twitter | weibo | wechat | telegram | instagram | douban | xiaohongshu |
+   * linkedin | facebook | reddit | gitlab | stackoverflow | dribbble | behance |
+   * slack | steam | tumblr | podcast
+   */
+  slug: string;
+}
+
+export interface GitalkConfig {
+  clientID: string;
+  clientSecret: string;
+  repo: string;
+  owner: string;
+  admin: string[];
+  language?: string;
+}
+
+export interface AkiraSiteConfig {
+  title: string;
+  description: string;
+  author: string;
+  authorAvatar: string;
+  logo: string;
+  coverImage: string;
+  lang: string;
+  /** 對應原版 Akira custom.color_scheme: 'System' | 'Light' | 'Dark' */
+  colorScheme: 'System' | 'Light' | 'Dark';
+  /** 淺色模式強調色（原版 Akira 預設 #e05431；zoomyale.com 使用 #15171A） */
+  accentColor: string;
+  /** 深色模式強調色（原版 Akira 預設 #ff6633） */
+  darkAccentColor: string;
+  /** 每頁顯示文章數（對應原版 Akira posts_per_page: 8） */
+  postsPerPage: number;
+  /** 對應原版 Akira custom.post_share: 'Native' | 'Default' | 'Disabled' */
+  postShare: 'Native' | 'Default' | 'Disabled';
+  /** 頂欄主導航（對應 Ghost Primary Navigation） */
+  nav: NavItem[];
+  /** 頂欄右側社交連結（對應 Ghost Secondary Navigation） */
+  socials: SocialItem[];
+  /** 評論配置（可選，預設關閉） */
+  comments: {
+    disqusShortname: string;
+    gitalk: GitalkConfig | null;
+  };
+}
+
+/**
+ * 主題預設配置（當專案根目錄的 src/consts.ts 未提供對應條目時自動回退至此處）。
+ */
+export const THEME_DEFAULTS: AkiraSiteConfig = {
+  title: 'Akira',
+  description: '強調內容、專注中文排版體驗的 Astro 靜態博客主題。',
+  author: 'xiang-fur',
+  authorAvatar: '',
+  logo: '',
+  coverImage: '',
+  lang: 'zh-Hant',
+  colorScheme: 'System',
+  accentColor: '#e05431',
+  darkAccentColor: '#ff6633',
+  postsPerPage: 8,
+  postShare: 'Native',
+  nav: [
+    { label: '首頁', href: '/', slug: 'home' },
+    { label: '歸檔', href: '/archive/', slug: 'archive', matchPrefix: true },
+    { label: '標籤', href: '/tags/', slug: 'tags', matchPrefix: true },
+    { label: '關於', href: '/about/', slug: 'about' },
+  ],
+  socials: [
+    { label: 'GitHub', href: 'https://github.com/xiang-fur', slug: 'github' },
+  ],
+  comments: {
+    disqusShortname: '',
+    gitalk: null,
+  },
+};
+
+interface AstroConstsModule {
+  SITE_TITLE?: string;
+  SITE_DESCRIPTION?: string;
+  SITE_AUTHOR?: string;
+  SITE_AUTHOR_AVATAR?: string;
+  SITE_LOGO?: string;
+  SITE_COVER_IMAGE?: string;
+  SITE_LANG?: string;
+  SITE?: Partial<
+    Omit<AkiraSiteConfig, 'comments'> & {
+      comments?: Partial<AkiraSiteConfig['comments']>;
+    }
+  >;
+}
+
+/**
+ * 優先讀取 Astro 專案自帶的 src/consts.{ts,js,mjs}（若不存在則靜默忽略，不報錯），
+ * 缺失的條目自動回退至 THEME_DEFAULTS。
+ */
+const userConstsModules = import.meta.glob<AstroConstsModule>(
+  '/src/consts.{ts,js,mjs}',
+  { eager: true }
+);
+const userConsts: AstroConstsModule =
+  Object.values(userConstsModules)[0] ?? {};
+const userSite = userConsts.SITE ?? {};
+
+export const SITE: AkiraSiteConfig = {
+  title: userSite.title ?? userConsts.SITE_TITLE ?? THEME_DEFAULTS.title,
+  description:
+    userSite.description ??
+    userConsts.SITE_DESCRIPTION ??
+    THEME_DEFAULTS.description,
+  author: userSite.author ?? userConsts.SITE_AUTHOR ?? THEME_DEFAULTS.author,
+  authorAvatar:
+    userSite.authorAvatar ??
+    userConsts.SITE_AUTHOR_AVATAR ??
+    THEME_DEFAULTS.authorAvatar,
+  logo: userSite.logo ?? userConsts.SITE_LOGO ?? THEME_DEFAULTS.logo,
+  coverImage:
+    userSite.coverImage ??
+    userConsts.SITE_COVER_IMAGE ??
+    THEME_DEFAULTS.coverImage,
+  lang: userSite.lang ?? userConsts.SITE_LANG ?? THEME_DEFAULTS.lang,
+  colorScheme: userSite.colorScheme ?? THEME_DEFAULTS.colorScheme,
+  accentColor: userSite.accentColor ?? THEME_DEFAULTS.accentColor,
+  darkAccentColor: userSite.darkAccentColor ?? THEME_DEFAULTS.darkAccentColor,
+  postsPerPage: userSite.postsPerPage ?? THEME_DEFAULTS.postsPerPage,
+  postShare: userSite.postShare ?? THEME_DEFAULTS.postShare,
+  nav: userSite.nav ?? THEME_DEFAULTS.nav,
+  socials: userSite.socials ?? THEME_DEFAULTS.socials,
+  comments: {
+    disqusShortname:
+      userSite.comments?.disqusShortname ??
+      THEME_DEFAULTS.comments.disqusShortname,
+    gitalk:
+      userSite.comments?.gitalk !== undefined
+        ? userSite.comments.gitalk
+        : THEME_DEFAULTS.comments.gitalk,
+  },
+};
+
+export const SITE_TITLE = SITE.title;
+export const SITE_DESCRIPTION = SITE.description;
+export const SITE_AUTHOR = SITE.author;
+export const SITE_LANG = SITE.lang;

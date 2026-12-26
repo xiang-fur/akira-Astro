@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { SITE } from '../themes/akira/config';
+import { SITE } from '../themes/akira/consts';
 import { getExcerpt, getPostSlug, getPublishedPosts } from '../themes/akira/utils/posts';
 
 export async function GET(context: APIContext) {

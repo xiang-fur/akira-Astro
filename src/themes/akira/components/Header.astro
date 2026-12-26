@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { SITE } from '../config';
+import { SITE } from '../consts';
 
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
 const normalizedPath = pathname.replace(/^\/|\/$/g, '');
