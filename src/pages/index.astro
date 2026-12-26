@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import Pagination from '../components/Pagination.astro';
-import { SITE } from '../consts';
-import { getPublishedPosts } from '../utils/posts';
+import BaseLayout from '../themes/akira/layouts/BaseLayout.astro';
+import PostCard from '../themes/akira/components/PostCard.astro';
+import Pagination from '../themes/akira/components/Pagination.astro';
+import { SITE } from '../themes/akira/config';
+import { getPublishedPosts } from '../themes/akira/utils/posts';
 
 const allPosts = await getPublishedPosts();
 const totalPages = Math.max(1, Math.ceil(allPosts.length / SITE.postsPerPage));

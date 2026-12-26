@@ -1,13 +1,13 @@
 ---
 import { render } from 'astro:content';
-import BlogPost from '../../layouts/BlogPost.astro';
+import BlogPost from '../../themes/akira/layouts/BlogPost.astro';
 import {
   getExcerpt,
   getPostSlug,
   getPublishedPosts,
   getReadingTimeMinutes,
   type BlogPost as BlogPostEntry,
-} from '../../utils/posts';
+} from '../../themes/akira/utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();

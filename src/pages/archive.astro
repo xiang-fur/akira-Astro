@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '../themes/akira/layouts/BaseLayout.astro';
 import {
   formatMonthDay,
   getAllTags,
   getPostSlug,
   getPublishedPosts,
   groupPostsByYear,
-} from '../utils/posts';
+} from '../themes/akira/utils/posts';
 
 const posts = await getPublishedPosts();
 const grouped = groupPostsByYear(posts);

@@ -4,7 +4,7 @@ import {
   getExcerpt,
   getPostSlug,
   getPublishedPosts,
-} from '../utils/posts';
+} from '../themes/akira/utils/posts';
 
 export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts();

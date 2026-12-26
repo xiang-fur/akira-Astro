@@ -12,6 +12,7 @@
 * 可自訂頂欄社交帳號圖示（完整支援原版 Akira 所有社交圖示）
 * 支援 Disqus 與 [Gitalk](https://gitalk.github.io/) 懶載入評論區
 * 支援分頁、標籤、年份歸檔、精選文章標記（`featured: true`）與帶導航的 404 頁面
+* 主題核心檔案獨立隔離於 `src/themes/akira/` 與 `public/assets/`，盡量不覆蓋 Astro 預設檔案
 
 ---
 
@@ -41,19 +42,50 @@ npm install @astrojs/mdx @astrojs/rss @astrojs/sitemap
 
 ### 2. 複製主題檔案
 
-下載或複製本倉庫中的 `public/` 與 `src/` 目錄覆蓋到你的 Astro 專案中：
+下載或複製本倉庫中的 `public/` 與 `src/` 到你的 Astro 專案根目錄：
 
 ```text
 public/
-└── assets/               # 原版 Akira CSS、Han.css、字體與互動腳本
+└── assets/                     # 原版 Akira CSS、Han.css、字體與互動腳本（不覆蓋任何 Astro 預設檔案）
 src/
-├── components/           # BaseHead、Header、Footer、PostCard、Pagination、SearchModal、Icon 等
-├── layouts/              # BaseLayout、BlogPost
-├── pages/                # 首頁、分頁、文章、歸檔、標籤、關於、404、RSS、搜尋索引
-├── styles/               # astro-compat.css（Shiki 雙主題與搜尋視窗適配）
-├── utils/                # posts.ts（排序、摘要、閱讀時長、分組）
-├── consts.ts             # 主題設定入口
-└── content.config.ts     # Content Collections Schema
+├── themes/akira/               # 主題核心隔離目錄（不覆蓋任何 Astro 預設檔案）
+│   ├── components/             # BaseHead、Header、Footer、PostCard、Pagination、SearchModal、Icon 等
+│   ├── layouts/                # BaseLayout、BlogPost
+│   ├── styles/                 # astro-compat.css（Shiki 雙主題與搜尋視窗適配）
+│   ├── utils/                  # posts.ts（排序、摘要、閱讀時長、分組）
+│   ├── config.ts               # 主題設定入口
+│   └── schema.ts               # blog 集合 Schema（可供現有 content.config.ts 引入）
+├── pages/                      # Astro 檔案路由入口（見下方覆蓋說明）
+└── content.config.ts           # Content Collections 入口（見下方覆蓋與合併說明）
+```
+
+### 檔案覆蓋說明（與 Astro 預設檔案的關係）
+
+本主題已將所有元件、版面、樣式、工具與設定隔離在 `src/themes/akira/` 與 `public/assets/` 下，**不會覆蓋** Astro 預設的 `package.json`、`astro.config.mjs`、`tsconfig.json`、`public/favicon.svg`、`src/consts.ts`、`src/components/*`、`src/layouts/*` 或 `src/styles/*`。
+
+僅因 Astro 的檔案路由與 Content Layer 規範，以下入口檔案可能與預設範本重疊：
+
+| 檔案路徑 | 空白／Minimal 範本 | 官方 Blog 範本（`--template blog`） | 說明 |
+| --- | --- | --- | --- |
+| `src/pages/index.astro` | **會覆蓋** | **會覆蓋** | 首頁路由入口，為啟用主題首頁所必需 |
+| `src/pages/about.astro` | 新增（不覆蓋） | **會覆蓋** | 關於頁路由入口 |
+| `src/pages/blog/index.astro` | 新增（不覆蓋） | **會覆蓋** | 文章列表頁路由入口 |
+| `src/pages/blog/[...slug].astro` | 新增（不覆蓋） | **會覆蓋** | 文章詳情頁動態路由入口 |
+| `src/content.config.ts` | 新增（不覆蓋） | **會覆蓋（可改為手動合併）** | 若你已有其他集合，可不覆蓋此檔，改為手動引入 `akiraBlogCollection`（見下方） |
+| `src/pages/rss.xml.ts` | 新增（不覆蓋） | **需留意路由衝突** | 官方 Blog 範本內建 `src/pages/rss.xml.js`，安裝後請刪除原本的 `rss.xml.js` 以免與 `rss.xml.ts` 衝突 |
+| `src/pages/archive.astro`、`404.astro`、`search.json.ts`、`page/[page].astro`、`tags/*` | 新增（不覆蓋） | 新增（不覆蓋） | 主題專屬頁面與端點 |
+
+#### 若不想覆蓋現有的 `src/content.config.ts`
+
+略過複製本倉庫的 `src/content.config.ts`，直接在你原有的 `src/content.config.ts` 中引入 `akiraBlogCollection` 即可：
+
+```ts
+import { akiraBlogCollection } from './themes/akira/schema';
+
+export const collections = {
+  // ...保留你原有的其他集合
+  blog: akiraBlogCollection,
+};
 ```
 
 ### 3. 修改 `astro.config.mjs`
@@ -85,7 +117,7 @@ export default defineConfig({
 
 ## 主題設定
 
-所有主題選項集中在 `src/consts.ts`：
+所有主題選項集中在 `src/themes/akira/config.ts`：
 
 * **站點資訊**：`title`、`description`、`author`、`authorAvatar`、`logo`、`coverImage`、`lang`
 * **外觀與強調色**：
@@ -97,7 +129,7 @@ export default defineConfig({
 
 ### 社交帳號圖示配置
 
-在 `src/consts.ts` 的 `socials` 陣列中填寫 `label`、`href` 與 `slug`，完整支援原版 Akira 圖示集：
+在 `src/themes/akira/config.ts` 的 `socials` 陣列中填寫 `label`、`href` 與 `slug`，完整支援原版 Akira 圖示集：
 
 | 社交帳號 | `slug` |
 | --- | --- |
@@ -123,7 +155,7 @@ export default defineConfig({
 
 ### 評論配置
 
-在 `src/consts.ts` 的 `comments` 中填入設定後，文章頁會自動顯示「展示評論」按鈕（點擊時才載入外部腳本）：
+在 `src/themes/akira/config.ts` 的 `comments` 中填入設定後，文章頁會自動顯示「展示評論」按鈕（點擊時才載入外部腳本）：
 
 * **Disqus**：填入 `disqusShortname`
 * **Gitalk**：填入 GitHub OAuth App 的 `clientID`、`clientSecret`、`repo`、`owner`、`admin` 與 `language`

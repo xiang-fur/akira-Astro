@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../consts';
+import BaseLayout from '../themes/akira/layouts/BaseLayout.astro';
+import { SITE } from '../themes/akira/config';
 ---
 
 <BaseLayout title="關於" description={`關於 ${SITE.title}`} bodyClass="page-template">
@@ -32,7 +32,7 @@ import { SITE } from '../consts';
           </ul>
 
           <p>
-            你可以編輯 <code>src/pages/about.astro</code> 與 <code>src/consts.ts</code> 自由定製個人介紹、強調色、導航與社交圖示。
+            你可以編輯 <code>src/pages/about.astro</code> 與 <code>src/themes/akira/config.ts</code> 自由定製個人介紹、強調色、導航與社交圖示。
           </p>
         </section>
       </div>
