@@ -4,6 +4,21 @@ Ghost 中文主題 [Akira](https://github.com/zoomyale/akira)（基於 [Attila](
 
 以 Astro Integration 形式封裝：透過 GitHub 直接安裝後即可自動注入路由、樣式表、中文排版增強（[赫蹏 heti](https://github.com/sivan/heti) + 現代 [typo.css](https://github.com/sofish/typo.css) 規範）、圖示字體與前端互動腳本，無須複製檔案進專案，也不會覆蓋你現有的頁面與 `src/consts.ts`。
 
+**線上預覽**：[XiangS' Limen](https://xiang-fur.cv)
+
+## 預覽截圖
+
+<!-- 將截圖放入 .github/screenshots/ 後取消註解下方表格即可顯示（不會被打包進 _akira/） -->
+<!--
+| 桌面端（淺色） | 桌面端（深色） |
+| --- | --- |
+| ![Desktop Light](.github/screenshots/desktop-light.png) | ![Desktop Dark](.github/screenshots/desktop-dark.png) |
+
+| 行動端（淺色） | 行動端（深色） |
+| --- | --- |
+| ![Mobile Light](.github/screenshots/mobile-light.png) | ![Mobile Dark](.github/screenshots/mobile-dark.png) |
+-->
+
 ## 特性
 
 * 支援從 GitHub 直接作為套件安裝與更新，不污染專案結構
@@ -47,6 +62,14 @@ pnpm add github:xiang-fur/akira-Astro
 # yarn
 yarn add github:xiang-fur/akira-Astro
 ```
+
+> **npm 12+ 注意**：npm 12 預設將 `allow-git` 設為 `none`，會拒絕安裝 `github:` 依賴並報錯 `EALLOWGIT`。請在專案根目錄的 `.npmrc` 加上一行：
+>
+> ```ini
+> allow-git=root
+> ```
+>
+> 或安裝時加上 `--allow-git=root`（例如 `npm install github:xiang-fur/akira-Astro#v1.0.0 --allow-git=root`）。寫入 `.npmrc` 後，GitHub Actions / Cloudflare Pages 上的 `npm ci` 也能正常執行。
 
 > 後續要升級主題時，重新執行 `npm install github:xiang-fur/akira-Astro`（或改為新的 tag / commit）即可。
 
@@ -223,6 +246,7 @@ draft: false    # 選填，true 時不參與構建
 * **Astro 版本低於 5.0 或殘留舊版 `src/content/config.ts`**：Content Layer API 與 `injectRoute(URL)` 皆需 Astro 5+，舊版會直接報錯。
 * **未建立 `src/content.config.ts` 或集合名稱不是 `blog`**：主題頁面統一查詢 `getCollection('blog')`，缺少對應集合會建置失敗。
 * **保留了預設範本的 `src/pages/index.astro`**：插件會主動避讓本地頁面，導致首頁仍顯示 Astro 預設歡迎頁。
+* **npm 12+ 安裝報錯 `EALLOWGIT`**：專案缺少 `.npmrc` 的 `allow-git=root` 設定，npm 12 預設會阻擋 `github:` 依賴。
 * **CI / 構建環境未安裝 `git`**：透過 `github:` 協議直接安裝依賴需要環境具備 `git` 執行檔（GitHub Actions / Cloudflare Pages 預設皆已內建）。
 * **改用 SSR（`output: 'server'`）**：`/rss.xml`、`/search.json` 與各靜態路由預設為預渲染模式，未配置預渲染或適配器會異常。
 * **設定了非根路徑 `base`（例如 `/blog`）**：站內連結、靜態資源（`/_akira/*`）與 `/search.json` 請求以 `/` 為前提，掛在子目錄會 404。
