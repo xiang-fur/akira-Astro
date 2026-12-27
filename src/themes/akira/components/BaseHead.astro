@@ -43,6 +43,7 @@ const canonicalURL = Astro.site
   title={SITE.title}
   href={new URL('rss.xml', Astro.site ?? 'https://example.com')}
 />
+{SITE.socials.map((social) => <link rel="me" href={social.href} />)}
 
 <!-- Original Akira Stylesheets -->
 <link rel="stylesheet" type="text/css" href="/assets/css/style.css" />
