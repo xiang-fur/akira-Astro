@@ -60,7 +60,7 @@
     "heti": "^0.9.6"
   },
   "devDependencies": {
-    "sass": "^1.85.0"
+    "sass": "^2.3.0"
   },
   "peerDependencies": {
     "astro": ">=5.0.0"
