@@ -8,8 +8,6 @@ Ghost 中文主題 [Akira](https://github.com/zoomyale/akira)（基於 [Attila](
 
 ## 預覽截圖
 
-<!-- 將截圖放入 .github/screenshots/ 後取消註解下方表格即可顯示（不會被打包進 _akira/） -->
-<!--
 | 桌面端（淺色） | 桌面端（深色） |
 | --- | --- |
 | ![Desktop Light](.github/screenshots/desktop-light.png) | ![Desktop Dark](.github/screenshots/desktop-dark.png) |
@@ -17,7 +15,6 @@ Ghost 中文主題 [Akira](https://github.com/zoomyale/akira)（基於 [Attila](
 | 行動端（淺色） | 行動端（深色） |
 | --- | --- |
 | ![Mobile Light](.github/screenshots/mobile-light.png) | ![Mobile Dark](.github/screenshots/mobile-dark.png) |
--->
 
 ## 特性
 
