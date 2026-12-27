@@ -1,7 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { SITE } from '../themes/akira/consts';
-import { getExcerpt, getPostSlug, getPublishedPosts } from '../themes/akira/utils/posts';
+import { SITE } from '../consts';
+import { getExcerpt, getPostSlug, getPublishedPosts } from '../utils/posts';
 
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();

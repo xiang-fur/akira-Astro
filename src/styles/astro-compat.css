@@ -1,6 +1,6 @@
 /* ==========================================================================
    Astro Compatibility Layer for Akira
-   Preserves original /assets/css/style.css & /assets/css/han.min.css while
+   Preserves Akira style.css (with heti + modern typo.css CJK rules) while
    adding Astro Shiki dual-theme sync, search dialog, archive list, and
    mobile safe-area / overflow polish.
    ========================================================================== */

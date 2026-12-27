@@ -1,0 +1,16 @@
+{
+  "heti": {
+    "source": "npm",
+    "repo": "sivan/heti",
+    "version": "0.9.6",
+    "commit": "7d5ceb72a6a76bb73155a6079fc3918918b52f80",
+    "note": "JS loaded directly from node_modules/heti; CSS compiled into assets/css/cjk.css via `npm run build:typography` after updating heti."
+  },
+  "typo.css": {
+    "source": "github",
+    "repo": "sofish/typo.css",
+    "branch": "master",
+    "commit": "559c1c20d8f94f08327efe49da593e41e9fa6360",
+    "note": "npm typo.css is frozen at 2022 (2.1.2). Modern CLReq rules in src/styles/cjk.scss track GitHub master via `npm run check:typography`."
+  }
+}

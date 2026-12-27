@@ -25,7 +25,7 @@
     } catch (e) {}
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function init() {
     var html = document.documentElement;
 
     /* ========================================================================
@@ -157,10 +157,36 @@
     }
 
     /* ========================================================================
-       Post Content: Code Block Line Numbers & Reading Progress Bar
+       Post Content: Heti CJK Typography, Code Block Line Numbers & Progress Bar
        ======================================================================== */
     var postContent = document.querySelector('.post-content');
     if (postContent) {
+      // CJK typesetting enhancement via heti-addon.js (synced from xiang-fur/akira)
+      if (typeof window.Heti === 'function') {
+        var skipSelectors = [
+          'pre',
+          'code',
+          'kbd',
+          'samp',
+          'form',
+          'input',
+          'button',
+          'select',
+          'textarea',
+          '.astro-code',
+          '.lines'
+        ];
+        postContent.querySelectorAll(skipSelectors.join(',')).forEach(function (el) {
+          el.classList.add('heti-skip');
+        });
+        try {
+          new window.Heti('.post-content').autoSpacing();
+          postContent.classList.add('heti-ready');
+        } catch (e) {
+          // Gracefully fall back to native CSS text-autospace / text-spacing-trim
+        }
+      }
+
       // Original Akira line number gutter for Shiki code blocks
       var codeBlocks = postContent.querySelectorAll('pre code');
       codeBlocks.forEach(function (codeBlock) {
@@ -275,7 +301,9 @@
               var cfg = JSON.parse(gitalkRaw);
               var css = document.createElement('link');
               css.rel = 'stylesheet';
-              css.href = '/assets/css/gitalk.css';
+              css.href =
+                externalComments.getAttribute('data-gitalk-css') ||
+                '/assets/css/gitalk.css';
               document.head.appendChild(css);
               var js = document.createElement('script');
               js.src = 'https://cdn.jsdelivr.net/npm/gitalk@1/dist/gitalk.min.js';
@@ -393,5 +421,11 @@
         }
       }
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();

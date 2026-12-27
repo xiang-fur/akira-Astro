@@ -1,8 +1,8 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import SearchModal from '../components/SearchModal.astro';
+import BaseHead from 'virtual:akira/components/BaseHead';
+import Header from 'virtual:akira/components/Header';
+import Footer from 'virtual:akira/components/Footer';
+import SearchModal from 'virtual:akira/components/SearchModal';
 import { SITE } from '../consts';
 
 interface Props {
@@ -35,7 +35,7 @@ const {
   <body class={bodyClass}>
     <div class="viewport">
       <Header />
-      <section class="page-wrapper han-init-context">
+      <section class="page-wrapper">
         <slot />
         <Footer />
       </section>
@@ -43,6 +43,7 @@ const {
 
     <SearchModal />
 
-    <script defer id="akira-script" src="/assets/js/script.js"></script>
+    <script defer src="/_akira/js/heti-addon.min.js"></script>
+    <script defer id="akira-script" src="/_akira/js/script.js"></script>
   </body>
 </html>

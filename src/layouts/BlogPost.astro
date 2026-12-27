@@ -200,6 +200,7 @@ const gitalkConfig = SITE.comments.gitalk;
           id="post-comments-external"
           data-disqus={disqusShortname}
           data-gitalk={gitalkConfig ? JSON.stringify(gitalkConfig) : ''}
+          data-gitalk-css="/_akira/css/gitalk.css"
           hidden
         >
           <button type="button" id="show-comments" class="post-comments-activate">

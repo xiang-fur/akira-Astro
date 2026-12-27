@@ -1,0 +1,68 @@
+{
+  "name": "akira-astro",
+  "version": "1.0.0",
+  "description": "Minimalist Chinese-typography Astro blog theme integration ported from Ghost theme Akira (based on Attila).",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "xiang-fur",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiang-fur/akira-Astro.git"
+  },
+  "homepage": "https://github.com/xiang-fur/akira-Astro#readme",
+  "bugs": {
+    "url": "https://github.com/xiang-fur/akira-Astro/issues"
+  },
+  "keywords": [
+    "astro",
+    "astro-integration",
+    "astro-theme",
+    "withastro",
+    "blog",
+    "theme",
+    "akira",
+    "chinese-typography"
+  ],
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./content": {
+      "types": "./content.d.ts",
+      "default": "./content.js"
+    },
+    "./consts": "./src/consts.ts",
+    "./posts": "./src/utils/posts.ts",
+    "./layouts/*": "./src/layouts/*",
+    "./components/*": "./src/components/*",
+    "./styles/*": "./src/styles/*",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "content.js",
+    "content.d.ts",
+    "assets",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "check:typography": "node scripts/check-typography.mjs",
+    "build:typography": "node scripts/build-typography.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.0",
+    "heti": "^0.9.6"
+  },
+  "devDependencies": {
+    "sass": "^1.85.0"
+  },
+  "peerDependencies": {
+    "astro": ">=5.0.0"
+  }
+}

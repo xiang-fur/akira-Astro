@@ -87,6 +87,9 @@ export const THEME_DEFAULTS: AkiraSiteConfig = {
   },
 };
 
+import pluginConfig from 'virtual:akira/config';
+import userConstsModule from 'virtual:akira/user-consts';
+
 interface AstroConstsModule {
   SITE_TITLE?: string;
   SITE_DESCRIPTION?: string;
@@ -103,49 +106,67 @@ interface AstroConstsModule {
 }
 
 /**
- * 優先讀取 Astro 專案自帶的 src/consts.{ts,js,mjs}（若不存在則靜默忽略，不報錯），
- * 缺失的條目自動回退至 THEME_DEFAULTS。
+ * 合併順序：
+ * 1. astro.config.mjs 中傳入 akira({ ... }) 的顯式選項
+ * 2. Astro 專案根目錄 src/consts.{ts,js,mjs}（支援 SITE 物件與預設 SITE_* 常數）
+ * 3. 主題內建 THEME_DEFAULTS
  */
-const userConstsModules = import.meta.glob<AstroConstsModule>(
-  '/src/consts.{ts,js,mjs}',
-  { eager: true }
-);
 const userConsts: AstroConstsModule =
-  Object.values(userConstsModules)[0] ?? {};
+  (userConstsModule as AstroConstsModule) ?? {};
 const userSite = userConsts.SITE ?? {};
+const opts = (pluginConfig as AstroConstsModule['SITE']) ?? {};
 
 export const SITE: AkiraSiteConfig = {
-  title: userSite.title ?? userConsts.SITE_TITLE ?? THEME_DEFAULTS.title,
+  title:
+    opts.title ?? userSite.title ?? userConsts.SITE_TITLE ?? THEME_DEFAULTS.title,
   description:
+    opts.description ??
     userSite.description ??
     userConsts.SITE_DESCRIPTION ??
     THEME_DEFAULTS.description,
-  author: userSite.author ?? userConsts.SITE_AUTHOR ?? THEME_DEFAULTS.author,
+  author:
+    opts.author ??
+    userSite.author ??
+    userConsts.SITE_AUTHOR ??
+    THEME_DEFAULTS.author,
   authorAvatar:
+    opts.authorAvatar ??
     userSite.authorAvatar ??
     userConsts.SITE_AUTHOR_AVATAR ??
     THEME_DEFAULTS.authorAvatar,
-  logo: userSite.logo ?? userConsts.SITE_LOGO ?? THEME_DEFAULTS.logo,
+  logo:
+    opts.logo ?? userSite.logo ?? userConsts.SITE_LOGO ?? THEME_DEFAULTS.logo,
   coverImage:
+    opts.coverImage ??
     userSite.coverImage ??
     userConsts.SITE_COVER_IMAGE ??
     THEME_DEFAULTS.coverImage,
-  lang: userSite.lang ?? userConsts.SITE_LANG ?? THEME_DEFAULTS.lang,
-  colorScheme: userSite.colorScheme ?? THEME_DEFAULTS.colorScheme,
-  accentColor: userSite.accentColor ?? THEME_DEFAULTS.accentColor,
-  darkAccentColor: userSite.darkAccentColor ?? THEME_DEFAULTS.darkAccentColor,
-  postsPerPage: userSite.postsPerPage ?? THEME_DEFAULTS.postsPerPage,
-  postShare: userSite.postShare ?? THEME_DEFAULTS.postShare,
-  nav: userSite.nav ?? THEME_DEFAULTS.nav,
-  socials: userSite.socials ?? THEME_DEFAULTS.socials,
+  lang:
+    opts.lang ?? userSite.lang ?? userConsts.SITE_LANG ?? THEME_DEFAULTS.lang,
+  colorScheme:
+    opts.colorScheme ?? userSite.colorScheme ?? THEME_DEFAULTS.colorScheme,
+  accentColor:
+    opts.accentColor ?? userSite.accentColor ?? THEME_DEFAULTS.accentColor,
+  darkAccentColor:
+    opts.darkAccentColor ??
+    userSite.darkAccentColor ??
+    THEME_DEFAULTS.darkAccentColor,
+  postsPerPage:
+    opts.postsPerPage ?? userSite.postsPerPage ?? THEME_DEFAULTS.postsPerPage,
+  postShare: opts.postShare ?? userSite.postShare ?? THEME_DEFAULTS.postShare,
+  nav: opts.nav ?? userSite.nav ?? THEME_DEFAULTS.nav,
+  socials: opts.socials ?? userSite.socials ?? THEME_DEFAULTS.socials,
   comments: {
     disqusShortname:
+      opts.comments?.disqusShortname ??
       userSite.comments?.disqusShortname ??
       THEME_DEFAULTS.comments.disqusShortname,
     gitalk:
-      userSite.comments?.gitalk !== undefined
-        ? userSite.comments.gitalk
-        : THEME_DEFAULTS.comments.gitalk,
+      opts.comments?.gitalk !== undefined
+        ? opts.comments.gitalk
+        : userSite.comments?.gitalk !== undefined
+          ? userSite.comments.gitalk
+          : THEME_DEFAULTS.comments.gitalk,
   },
 };
 

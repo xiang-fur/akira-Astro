@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../themes/akira/layouts/BaseLayout.astro';
-import { SITE } from '../themes/akira/consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
 ---
 
 <BaseLayout title="關於" description={`關於 ${SITE.title}`} bodyClass="page-template">
@@ -24,7 +24,7 @@ import { SITE } from '../themes/akira/consts';
 
           <h2>主題特性</h2>
           <ul>
-            <li>完整保留 Akira 原版視覺結構、Han.css 漢字標準格式與中文閱讀排版</li>
+            <li>融合赫蹏（heti）與現代 typo.css 中文排版規範，支援中西文留白、標點擠壓與無 JS 降級</li>
             <li>支援「跟隨系統 / 深色 / 淺色」三態外觀切換與原版日／月動態圖示</li>
             <li>行動端頂部下拉抽屜選單與即時站內搜尋視窗（支援 <code>Ctrl/Cmd + K</code>）</li>
             <li>文章閱讀進度條、代碼行號高亮、原生分享與可選 Disqus / Gitalk 評論</li>
@@ -32,7 +32,7 @@ import { SITE } from '../themes/akira/consts';
           </ul>
 
           <p>
-            你可以編輯 <code>src/pages/about.astro</code>，並在 <code>src/consts.ts</code>（優先讀取）或 <code>src/themes/akira/consts.ts</code> 自由定製個人介紹、強調色、導航與社交圖示。
+            你可以在專案中建立 <code>src/pages/about.astro</code> 覆寫此頁面，並在 <code>astro.config.mjs</code> 或 <code>src/consts.ts</code> 自訂個人介紹、強調色、導航與社交圖示。
           </p>
         </section>
       </div>

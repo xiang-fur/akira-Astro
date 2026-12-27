@@ -45,9 +45,9 @@ const canonicalURL = Astro.site
 />
 {SITE.socials.map((social) => <link rel="me" href={social.href} />)}
 
-<!-- Original Akira Stylesheets -->
-<link rel="stylesheet" type="text/css" href="/assets/css/style.css" />
-<link rel="stylesheet" media="all" href="/assets/css/han.min.css" />
+<!-- Original Akira Stylesheet & CJK Typography Layer (heti + modern typo.css) -->
+<link rel="stylesheet" type="text/css" href="/_akira/css/style.css" />
+<link rel="stylesheet" type="text/css" href="/_akira/css/cjk.css" />
 
 <!-- Accent Color Customization (mirrors Akira Ghost theme settings) -->
 <style is:inline set:html={`

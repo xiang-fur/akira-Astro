@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../../themes/akira/layouts/BaseLayout.astro';
-import PostCard from '../../themes/akira/components/PostCard.astro';
-import Pagination from '../../themes/akira/components/Pagination.astro';
-import { SITE } from '../../themes/akira/consts';
-import { getPublishedPosts, type BlogPost } from '../../themes/akira/utils/posts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from 'virtual:akira/components/PostCard';
+import Pagination from 'virtual:akira/components/Pagination';
+import { SITE } from '../../consts';
+import { getPublishedPosts, type BlogPost } from '../../utils/posts';
 
 export async function getStaticPaths() {
   const allPosts = await getPublishedPosts();

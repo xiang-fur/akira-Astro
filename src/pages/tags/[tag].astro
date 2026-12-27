@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../../themes/akira/layouts/BaseLayout.astro';
-import PostCard from '../../themes/akira/components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from 'virtual:akira/components/PostCard';
 import {
   getAllTags,
   getPublishedPosts,
   type BlogPost,
-} from '../../themes/akira/utils/posts';
+} from '../../utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();

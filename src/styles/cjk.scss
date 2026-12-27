@@ -1,0 +1,83 @@
+// Hybrid CJK Typography Layer for Akira-Astro (synced from xiang-fur/akira src/sass/_cjk.scss)
+// - Add-on spacing & punctuation compression rules loaded directly from `heti` (npm)
+// - Modern CLReq CSS rules adapted from `sofish/typo.css` (without global Reset)
+
+@use "heti/lib/helpers/add-on" as heti_addon;
+
+$font-cjk-sans: "Noto Sans", "Helvetica Neue", Helvetica, "Nimbus Sans L", Arial, "Liberation Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Microsoft YaHei", "Wenquanyi Micro Hei", "WenQuanYi Zen Hei", "ST Heiti", SimHei, "WenQuanYi Zen Hei Sharp", sans-serif;
+$font-cjk-tc-sans: "Noto Sans", "Helvetica Neue", Helvetica, "Nimbus Sans L", Arial, "Liberation Sans", "PingFang TC", "PingFang HK", "Noto Sans CJK TC", "Noto Sans CJK HK", "Noto Sans TC", "Source Han Sans TC", "Source Han Sans TW", "Microsoft JhengHei UI", "Microsoft JhengHei", "Heiti TC", "LiHei Pro", sans-serif;
+
+:root {
+	--font-cjk-sans: #{$font-cjk-sans};
+}
+
+:root:lang(zh-Hant),
+:root:lang(zh-TW),
+:root:lang(zh-HK),
+:root:lang(zh-MO) {
+	--font-cjk-sans: #{$font-cjk-tc-sans};
+}
+
+// Import `heti` add-on styles (<heti-spacing>, <heti-adjacent>, margin compression)
+// Scoped inside .post-content to avoid interfering with nav/footer/UI
+.post-content {
+	@include heti_addon.hetiAddOns();
+
+	// Modern CLReq rules adapted from sofish/typo.css
+	line-break: strict;
+	word-break: normal;
+	overflow-wrap: break-word;
+	hanging-punctuation: allow-end;
+	text-autospace: ideograph-alpha ideograph-numeric;
+	text-spacing-trim: normal;
+	text-emphasis-position: under right;
+
+	// Avoid double spacing when heti-addon.js has already wrapped CJK/ANS boundaries
+	&.heti-ready {
+		text-autospace: no-autospace;
+	}
+
+	// Preserve raw spacing inside code & phonetic annotations
+	pre,
+	code,
+	kbd,
+	samp,
+	rt {
+		line-break: auto;
+		text-autospace: no-autospace;
+		text-spacing-trim: space-all;
+	}
+
+	// Native quotes by Chinese script variant
+	q:lang(zh),
+	q:lang(zh-CN),
+	q:lang(zh-Hans) {
+		quotes: "\201c" "\201d" "\2018" "\2019";
+	}
+
+	q:lang(zh-Hant),
+	q:lang(zh-TW),
+	q:lang(zh-HK),
+	q:lang(zh-MO) {
+		quotes: "\300c" "\300d" "\300e" "\300f";
+	}
+
+	// Disable unintended italics on CJK prose elements (allow explicit Latin emphasis)
+	address,
+	cite,
+	dfn {
+		font-style: normal;
+	}
+
+	// Ruby & Zhuyin (Bopomofo) support
+	rt {
+		font-size: 0.55em;
+		line-height: 1;
+	}
+
+	ruby:lang(zh-TW),
+	ruby:lang(zh-Hant-TW),
+	ruby.zhuyin {
+		ruby-position: inter-character;
+	}
+}
