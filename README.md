@@ -1,5 +1,7 @@
 # Akira-Astro
 
+繁體中文 | [English](./README.en.md)
+
 Ghost 中文主題 [Akira](https://github.com/zoomyale/akira)（基於 [Attila](https://github.com/zutrinken/attila)）的 Astro 純靜態插件主題。
 
 以 Astro Integration 形式封裝：透過 GitHub 直接安裝後即可自動注入路由、樣式表、中文排版增強（[赫蹏 heti](https://github.com/sivan/heti) + 現代 [typo.css](https://github.com/sofish/typo.css) 規範）、圖示字體與前端互動腳本，無須複製檔案進專案，也不會覆蓋你現有的頁面與 `src/consts.ts`。
